@@ -1,20 +1,57 @@
 {
   "name": "Minha Rotina",
   "short_name": "Rotina",
-  "description": "Organizador pessoal de metas, rotinas e eventos",
+  "description": "Rotinas, eventos e metas num só lugar",
   "lang": "pt-BR",
   "dir": "ltr",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#c99286",
-  "theme_color": "#c99286",
-  "categories": ["productivity", "lifestyle"],
+  "background_color": "#F6E4DB",
+  "theme_color": "#F8DCCD",
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Hoje",
+      "url": "./#today"
+    },
+    {
+      "name": "Agenda",
+      "url": "./#agenda"
+    },
+    {
+      "name": "Metas",
+      "url": "./#report"
+    }
   ]
 }
