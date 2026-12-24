@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Minha Rotina</title>
 <meta name="description" content="Rotinas, eventos e metas num só lugar. Cada coisa feita faz a sua planta crescer. Funciona sem internet e os dados ficam no seu aparelho.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -85,7 +85,7 @@ a{color:var(--rosa)}
 .bt.forte{background:var(--rosa);color:var(--sobre-rosa)}
 .bt.perigo{background:var(--erro-claro);color:var(--erro)}
 .bt.largo{width:100%}
-.bt.p{min-height:40px;padding:0 15px;font-size:.86rem}
+.bt.p{min-height:44px;padding:0 15px;font-size:.86rem}
 .bt .ic{width:19px;height:19px}
 .bt:disabled{opacity:.45;cursor:default}
 .bt-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--tinta);flex:none;transition:transform .45s var(--mola),background .15s}
@@ -115,12 +115,12 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 
 /* ---- segmentos e filtros ---- */
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:4px;border-radius:15px;background:var(--papel-2)}
-.seg button{min-height:40px;border-radius:11px;font-size:.86rem;font-weight:600;color:var(--tinta-2);transition:background .2s,color .2s,box-shadow .2s}
+.seg button{min-height:44px;border-radius:11px;font-size:.86rem;font-weight:600;color:var(--tinta-2);transition:background .2s,color .2s,box-shadow .2s}
 .seg button[aria-pressed=true]{background:var(--papel);color:var(--tinta);box-shadow:0 1px 5px rgba(67,38,42,.14)}
 :root[data-tema=escuro] .seg button[aria-pressed=true]{background:var(--rosa-claro)}
 .filtros{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px}
 .filtros::-webkit-scrollbar{display:none}
-.filtros button{flex:none;min-height:40px;padding:0 15px;border-radius:var(--pilula);background:var(--papel);color:var(--tinta-2);font-size:.86rem;font-weight:600;transition:background .15s,color .15s}
+.filtros button{flex:none;min-height:44px;padding:0 15px;border-radius:var(--pilula);background:var(--papel);color:var(--tinta-2);font-size:.86rem;font-weight:600;transition:background .15s,color .15s}
 .filtros button[aria-pressed=true]{background:var(--rosa);color:var(--sobre-rosa)}
 .filtros small{font-size:.78rem;opacity:.8;margin-left:4px;font-variant-numeric:tabular-nums}
 
@@ -138,11 +138,11 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 
 /* ---- cena do topo ---- */
 .cena{--ceu:linear-gradient(180deg,#F8DCCD,#F0C3B3 70%,#E8B0A0);--c-tinta:#43262A;--nuvem:#FFF3EC;--parede:#D99C8C;
-  --base:0px;position:relative;isolation:isolate;overflow:hidden;height:calc(254px + var(--base) + env(safe-area-inset-top,0px));border-radius:0 0 34px 34px;color:var(--c-tinta);background:var(--ceu)}
+  --base:0px;position:relative;isolation:isolate;overflow:hidden;min-height:calc(254px + var(--base) + env(safe-area-inset-top,0px));border-radius:0 0 34px 34px;color:var(--c-tinta);background:var(--ceu)}
 .cena[data-hora=manha]{--ceu:linear-gradient(180deg,#F9D9BE,#F5BFA9 62%,#EBA896)}
 .cena[data-hora=tarde]{--c-tinta:#FFF6F0;--nuvem:#F6B79C;--parede:#8D4650;--ceu:linear-gradient(180deg,#94454F,#CB7066 52%,#F2B48A)}
 .cena[data-hora=noite]{--c-tinta:#FFF0E9;--nuvem:#7D4A55;--parede:#5A303B;--ceu:linear-gradient(180deg,#371D27,#5E3340 58%,#93535A)}
-.cena-t{position:absolute;z-index:2;left:20px;top:calc(env(safe-area-inset-top,0px) + 24px);width:calc(100% - 178px);max-width:420px}
+.cena-t{position:relative;z-index:2;margin-left:20px;padding:calc(env(safe-area-inset-top,0px) + 24px) 0 calc(var(--base) + 66px);width:calc(100% - 178px);max-width:420px;overflow-wrap:anywhere}
 .cena-t .data{font-size:.82rem;font-weight:600;opacity:.92}
 .cena-t h1{font-size:1.72rem;margin:5px 0 7px}
 .cena-t .frase{font-family:var(--titulo);font-style:italic;font-size:1.04rem;line-height:1.3;opacity:.95}
@@ -256,6 +256,8 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .sem-l p{display:flex;gap:9px;font-size:.92rem;line-height:1.35;align-items:baseline}
 .sem-l time{flex:none;width:42px;font-size:.82rem;font-weight:600;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 .sem-l span{min-width:0;overflow-wrap:anywhere}
+.sem-l b{display:block;font-size:.92rem;font-weight:600}
+.sem-l small{display:block;font-size:.83rem;color:var(--tinta-2);margin-top:2px}
 .sem-l .f{color:var(--tinta-2);text-decoration:line-through}
 .mes{padding:12px 10px 14px}
 .mes-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
@@ -274,6 +276,8 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 8px 0;font-size:.8rem;color:var(--tinta-2)}
 .legenda span{display:flex;align-items:center;gap:6px}
 .legenda i{width:8px;height:8px;border-radius:50%;background:var(--rosa)}
+
+#agendaCorpo>:last-child{scroll-margin-bottom:calc(var(--nav) + 30px + env(safe-area-inset-bottom,0px))}
 
 /* ---- rotinas ---- */
 .rot{display:block;width:100%;text-align:left;padding:16px;transition:transform .45s var(--mola)}
@@ -340,7 +344,7 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 /* ---- folhas ---- */
 .fundo{position:fixed;inset:0;z-index:50;background:rgba(34,14,18,.46);opacity:0;pointer-events:none;transition:opacity .25s}
 .fundo.on{opacity:1;pointer-events:auto}
-.folha{position:fixed;z-index:51;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;max-height:min(90dvh,860px);display:flex;flex-direction:column;background:var(--papel);border-radius:28px 28px 0 0;box-shadow:0 60px 0 0 var(--papel),var(--sombra-alta);transform:translateY(calc(100% + 70px));visibility:hidden;transition:transform .32s var(--sai),visibility 0s .32s}
+.folha{position:fixed;z-index:51;left:0;right:0;bottom:var(--teclado,0px);margin:0 auto;max-width:560px;max-height:min(calc(92dvh - var(--teclado,0px)),860px);display:flex;flex-direction:column;background:var(--papel);border-radius:28px 28px 0 0;box-shadow:0 60px 0 0 var(--papel),var(--sombra-alta);transform:translateY(calc(100% + 70px));visibility:hidden;transition:transform .32s var(--sai),visibility 0s .32s}
 .folha.on{transform:none;visibility:visible;transition:transform .55s var(--mola),visibility 0s}
 .folha.puxa{transition:none}
 .folha-c{flex:none;display:flex;align-items:center;gap:10px;padding:22px 12px 8px 22px;position:relative;touch-action:none;cursor:grab}
@@ -348,6 +352,9 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 .folha-c h2{flex:1;font-size:1.36rem;overflow-wrap:anywhere;min-width:0}
 .folha-x{overflow-y:auto;overscroll-behavior:contain;padding:8px 22px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:18px;align-content:start}
 .folha-x>*{min-width:0}
+.folha-x form:not(.reg)>.bt.forte{position:sticky;bottom:12px;z-index:3;box-shadow:0 0 0 8px var(--papel),0 14px 0 8px var(--papel),0 30px 0 8px var(--papel),0 46px 0 8px var(--papel)}
+.folha-x form>.bt.perigo{position:relative;z-index:4}
+.folha-x form>.par{position:sticky;bottom:0;z-index:3;background:var(--papel);padding:8px 0 12px}
 .escolhas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .escolhas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:74px;border-radius:17px;background:var(--papel-2);font-size:.82rem;font-weight:600;color:var(--tinta-2);transition:transform .45s var(--mola),background .2s,color .2s}
 .escolhas button:active{transform:scale(.93);transition-duration:.09s}
@@ -355,6 +362,8 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 .escolhas button[aria-pressed=true].e-done{background:var(--folha-clara);color:var(--folha-tinta)}
 .reg{display:flex;gap:9px;align-items:end}
 .reg .campo{flex:1}
+.soma{display:grid;gap:10px}
+.soma .sec{margin:4px 0 0}
 .reg .bt{min-height:48px}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .barra{height:10px;border-radius:9px;background:var(--papel-2);overflow:hidden}
@@ -373,8 +382,9 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 /* ---- aviso rápido ---- */
 .toast{position:fixed;z-index:95;left:50%;bottom:calc(var(--nav) + 30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px) scale(.96);display:flex;align-items:center;gap:6px;max-width:calc(100% - 32px);width:max-content;padding:4px 18px;min-height:46px;border-radius:17px;background:#3A2025;color:#FDEFE8;font-size:.91rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .45s var(--mola);box-shadow:0 10px 30px rgba(40,15,20,.35)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+body:has(.folha.on) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px)}
 .toast.acao{pointer-events:auto;padding-right:6px}
-.toast button{min-height:40px;padding:0 13px;color:#F5B9AC;font-weight:650}
+.toast button{min-height:44px;padding:0 13px;color:#F5B9AC;font-weight:650}
 :root[data-tema=escuro] .toast{background:#FBEBE4;color:#3A2025}
 :root[data-tema=escuro] .toast button{color:#A84F58}
 
@@ -385,7 +395,7 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 
 /* ---- entrada ---- */
 .entrada{min-height:100dvh;max-width:460px;margin:0 auto}
-.entrada .cena{height:calc(300px + env(safe-area-inset-top,0px))}
+.entrada .cena{min-height:calc(300px + env(safe-area-inset-top,0px))}
 .entrada .cena-t h1{font-size:2.3rem}
 .entrada-f{padding:26px 22px 40px;display:grid;gap:16px}
 .entrada-f>div{display:grid;gap:16px}
@@ -445,10 +455,30 @@ html.abrindo body{overflow:hidden}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
 }
 
+/* ---- telas baixas: a lista do dia aparece sem rolar ---- */
+@media(max-height:700px) and (max-width:999px){
+  #cenaHoje{--base:36px;min-height:calc(192px + var(--base) + env(safe-area-inset-top,0px))}
+  #cenaHoje .cena-s{width:254px;height:167px}
+  #cenaHoje .parapeito{height:calc(15.6px + var(--base))}
+  #cenaHoje .cena-t{width:calc(100% - 138px);padding:calc(env(safe-area-inset-top,0px) + 18px) 0 calc(var(--base) + 50px)}
+  #cenaHoje .cena-t h1{font-size:1.5rem;margin:3px 0 4px}
+  #cenaHoje .selo{margin-top:7px}
+  .mes-d{height:44px}
+  .agora{padding:12px 12px 12px 18px}
+  .agora b{font-size:1.12rem}
+}
+/* celular deitado */
+@media(max-height:480px) and (max-width:999px){
+  :root{--nav:54px}
+  .nav .aba{flex-direction:row;gap:7px;height:46px}
+  .nav-mais{width:46px;height:46px;border-radius:16px}
+  .folha{max-height:96dvh}
+}
+
 /* ---- telas largas ---- */
 @media(min-width:700px){
   .so-tela-larga{display:initial}
-  .cena-t{top:34px;left:34px}
+  .cena-t{padding-top:34px;margin-left:34px}
   .cena-t h1{font-size:2.3rem}
   .cena-t .frase{font-size:1.2rem}
   .cena-s{right:50px}
@@ -699,8 +729,8 @@ try{
     <label class="campo">Horário<input id="taskTime" type="time"></label>
     <details class="mais dois"><summary><svg class="ic"><use href="#i-dir"/></svg>Mais opções</summary><div class="grade">
       <label class="campo">Termina às<input id="taskEndTime" type="time"></label>
-      <label class="campo">Prioridade<select id="taskPriority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></label>
-      <label class="campo dois">Conta para a meta<select id="taskGoal"></select></label></div></details>
+      <label class="campo">Prioridade<select id="taskPriority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></label></div></details>
+    <div class="grade dois" id="taskMeta"></div>
     <button class="bt forte dois" id="addTask">Adicionar atividade</button>
   </form>
   <form data-form="rec" class="grade" hidden>
@@ -708,7 +738,7 @@ try{
     <div class="campo dois">Repete em<div class="dias" id="recDias"></div></div>
     <label class="campo">Começa às<input id="recStart" type="time"></label>
     <label class="campo">Termina às<input id="recEnd" type="time"></label>
-    <label class="campo dois">Conta para a meta<select id="recGoal"></select></label>
+    <div class="grade dois" id="recMeta"></div>
     <label class="campo dois">Prioridade<select id="recPriority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></label>
     <button class="bt forte dois" id="addRec">Adicionar rotina</button>
   </form>
@@ -718,8 +748,8 @@ try{
     <label class="campo">Começa às<input id="eventTime" type="time"></label>
     <label class="campo">Termina às<input id="eventEndTime" type="time"></label>
     <details class="mais dois"><summary><svg class="ic"><use href="#i-dir"/></svg>Mais opções</summary><div class="grade">
-      <label class="campo">Prioridade<select id="eventPriority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></label>
-      <label class="campo">Conta para a meta<select id="eventGoal"></select></label></div></details>
+      <label class="campo">Prioridade<select id="eventPriority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></label></div></details>
+    <div class="grade dois" id="eventMeta"></div>
     <button class="bt forte dois" id="addEvent">Adicionar evento</button>
   </form>
   <form data-form="goal" class="grade" hidden>
@@ -792,7 +822,10 @@ create policy "allow_all" on rt_states
      usada pelo card da meta, pelo resumo e pelo relatório.
    - Entradas em entries[date]:
         's-<routineId>'  → status ('done'|'missed'|'canceled'|'pending')
+        'c-<item>'       → { g:{ <goalId>: quanto } }: para qual meta e quanto
+                           a marcação valeu, gravado na hora em que foi feita
         'm-<goalId>'     → progresso manual numérico
+        'v-<goalId>'     → valor do dia (peso, medidas)
    - Importação da planilha usa ID estável (hash de mês+categoria+tarefa)
      para que reimportar atualize em vez de duplicar.
    ============================================================ */
@@ -819,11 +852,11 @@ const PRIO_PT = { low: 'Baixa', medium: 'Média', high: 'Alta' };
 function prioPt(p){ return PRIO_PT[p] || p; }
 
 /* ── Confirmação ── */
-function showConfirm(msg, { label = 'Confirmar', danger = false } = {}){
+function showConfirm(msg, { label = 'Confirmar', danger = false, cancelar = 'Cancelar' } = {}){
   return new Promise(resolve => {
     const modal = document.createElement('div');
     modal.className = 'cj';
-    modal.innerHTML = `<div role="alertdialog" aria-modal="true"><p>${msg}</p><div class="par"><button id="_cmCancel" class="bt">Cancelar</button><button id="_cmOk" class="bt ${danger ? 'perigo' : 'forte'}">${label}</button></div></div>`;
+    modal.innerHTML = `<div role="alertdialog" aria-modal="true"><p>${msg}</p><div class="par"><button id="_cmCancel" class="bt">${cancelar}</button><button id="_cmOk" class="bt ${danger ? 'perigo' : 'forte'}">${label}</button></div></div>`;
     document.body.appendChild(modal);
     const fim = ok => { modal.remove(); resolve(ok); };
     modal.querySelector('#_cmOk').onclick = () => fim(true);
@@ -1481,41 +1514,7 @@ function loadStateForCurrent(){
   } catch {
     state = defaultState();
   }
-  // Schema migration: ensure all required arrays/objects exist
-  state.goals = state.goals || [];
-  state.events = state.events || [];
-  state.recurring = state.recurring || [];
-  state.specificDateTasks = state.specificDateTasks || [];
-  state.entries = state.entries || {};
-  state.meta = state.meta || { schema: 2 };
-  // Migrate legacy goal.progress (number) → baseline if needed
-  state.goals.forEach(g => {
-    if(g.baseline == null && typeof g.progress === 'number') g.baseline = g.progress;
-    if(g.baseline == null) g.baseline = 0;
-    if(!g.status) g.status = 'active';
-    if(!g.source) g.source = 'manual';
-    // v3 fields
-    if(!g.outcome) g.outcome = g.status === 'archived' ? 'done' : 'pending';
-    if(g.failReason == null) g.failReason = '';
-    if(g.deadlineExtensions == null) g.deadlineExtensions = 0;
-    // v4 fields:
-    //   entryMode: 'sum' (default) ou 'snapshot' (substitui o valor)
-    //   startValue: para snapshot — valor de partida (ex.: peso inicial)
-    if(!g.entryMode) g.entryMode = 'sum';
-    if(g.startValue === undefined) g.startValue = null;
-  });
-
-  // Migra rotinas antigas {days, start, end} → {schedule:[{days, start, end}]}
-  state.recurring.forEach(r => {
-    if(!r.schedule){
-      r.schedule = [{
-        days: r.days || [],
-        start: r.start || '',
-        end: r.end || ''
-      }];
-      delete r.days; delete r.start; delete r.end;
-    }
-  });
+  loadStateForCurrent_postProcess();
 }
 
 function save(){
@@ -1533,22 +1532,14 @@ function save(){
 /* ============================================================
    PROGRESS — single source of truth
    ============================================================
-   Para cada meta, o progresso é a soma de:
-    1) goal.baseline                      (pré-carga: planilha)
-    2) Para cada rotina vinculada:
-       count de dias em que entries[date]['s-' + routineId] === 'done'
-       multiplicado por (rotina.increment || 1)
-    3) Soma de entries[date]['m-' + goal.id] (progresso manual)
-*/
-/* progressOf — fonte da verdade.
-   Lida com 3 cenários:
-     1. Modo 'snapshot' (peso, medidas): pega o último 'v-' lançado e
-        calcula percentual a partir de startValue → target.
-     2. Meta em série (importada e com mais de uma ocorrência da mesma
-        tarefa em meses diferentes): conta apenas lançamentos cujo
-        date.month/year batem com goal.month/year.
-     3. Modo padrão 'sum': soma baseline + rotinas marcadas 'done' +
-        lançamentos manuais 'm-'. */
+   O progresso de uma meta que soma é:
+    1) goal.baseline (o que já estava feito antes)
+    2) o que cada marcação 'c-' diz que valeu para ela
+    3) os lançamentos manuais 'm-'
+   O vínculo do item (goalId, increment) só decide o que vale a PRÓXIMA
+   marcação. Trocar o vínculo, apagar a rotina ou mudar o prazo da meta não
+   mexe no que já foi contado.
+   Metas "pelo valor atual" (peso) usam o último 'v-'. */
 function progressOf(goal){
   if(!goal) return { done:0, target:0, percent:0, linkedCount:0 };
 
@@ -1557,52 +1548,97 @@ function progressOf(goal){
     return snapshotProgress(goal);
   }
 
-  // ---- Soma (incl. série) ----
-  // Rotinas, eventos e atividades únicas podem todos ser vinculados a uma
-  // meta — cada um contribui +1 (ou o "increment" da rotina) quando marcado
-  // "Feita" no dia.
-  const seriesAware = goal.source === 'imported' && isPartOfSeries(goal);
-  let linked, linkedEvents, linkedTasks;
-  if(seriesAware){
-    // Vínculos da série inteira: o item pode ter sido vinculado a
-    // qualquer mês da série; contamos quando bate o mês desta meta.
-    const siblingIds = new Set(seriesGoalsFor(goal).map(g => g.id));
-    linked = state.recurring.filter(r => siblingIds.has(r.goalId));
-    linkedEvents = state.events.filter(e => siblingIds.has(e.goalId));
-    linkedTasks = (state.specificDateTasks || []).filter(t => siblingIds.has(t.goalId));
-  } else {
-    linked = state.recurring.filter(r => r.goalId === goal.id);
-    linkedEvents = state.events.filter(e => e.goalId === goal.id);
-    linkedTasks = (state.specificDateTasks || []).filter(t => t.goalId === goal.id);
-  }
-
   let done = Number(goal.baseline) || 0;
-  const goalMonthIdx = goal.month ? MONTHS.indexOf(goal.month) : -1;
-  const goalYear = Number(goal.year) || null;
-
-  for(const date of Object.keys(state.entries)){
-    if(seriesAware){
-      const d = new Date(date + 'T00:00:00');
-      if(d.getMonth() !== goalMonthIdx) continue;
-      if(goalYear && d.getFullYear() !== goalYear) continue;
-    }
-    const day = state.entries[date] || {};
-    for(const r of linked){
-      if(day['s-' + r.id] === 'done') done += Number(r.increment) || 1;
-    }
-    for(const e of linkedEvents){
-      if(day['s-ev:' + e.id] === 'done') done += 1;
-    }
-    for(const t of linkedTasks){
-      if(day['s-task:' + t.id] === 'done') done += 1;
-    }
+  for(const day of Object.values(state.entries)){
+    for(const k in day) if(k.startsWith('c-')) done += Number(day[k].g[goal.id]) || 0;
     const m = Number(day['m-' + goal.id]);
-    if(Number.isFinite(m) && m > 0) done += m;
+    if(m > 0) done += m;
   }
-
+  done = Math.round(done * 1e6) / 1e6;
   const target = Math.max(0, Number(goal.target) || 0);
-  const percent = target > 0 ? Math.min(100, Math.round(done / target * 100)) : 0;
-  return { done, target, percent, linkedCount: linked.length + linkedEvents.length + linkedTasks.length };
+  const percent = target > 0 ? Math.min(100, Math.floor(done / target * 100 + 1e-9)) : 0;
+  return { done, target, percent, linkedCount: itensDaMeta(goal).length };
+}
+
+/* ---------- Ligação item → meta ---------- */
+/* sid: id da rotina, 'ev:<id>' ou 'task:<id>' */
+function itemPorSid(sid){
+  return sid.startsWith('ev:') ? state.events.find(e => 'ev:' + e.id === sid)
+    : sid.startsWith('task:') ? state.specificDateTasks.find(t => 'task:' + t.id === sid)
+    : state.recurring.find(r => r.id === sid);
+}
+const quantoVale = it => Number(it.increment) > 0 ? Number(it.increment) : 1;
+
+/* A meta que recebe uma marcação feita em `ds`. Numa série mensal é a do mês
+   de `ds`, não importa a qual mês o item foi ligado. */
+function metaNoDia(goalId, ds){
+  const g = goalId && state.goals.find(x => x.id === goalId);
+  if(!g || g.entryMode === 'snapshot') return null;
+  const serie = seriesGoalsFor(g);
+  if(serie.length < 2) return g;
+  const bate = x => MONTHS.indexOf(x.month) === Number(ds.slice(5,7)) - 1 && (!Number(x.year) || Number(x.year) === Number(ds.slice(0,4)));
+  if(bate(g)) return g;
+  const c = serie.filter(bate);
+  return c.find(x => x.outcome === 'pending') || c[0] || null;
+}
+function carimbo(ds, sid){
+  const it = itemPorSid(sid), g = it && metaNoDia(it.goalId, ds);
+  return { g: g ? { [g.id]: quantoVale(it) } : {} };
+}
+/* O que a marcação de um item valeu num dia: { meta, q } ou null. */
+function contouPara(ds, sid){
+  const c = entry(ds, 'c-' + sid), id = c && Object.keys(c.g)[0], meta = id && state.goals.find(g => g.id === id);
+  return meta ? { meta, q: c.g[id] } : null;
+}
+function mesmaMeta(a, b){
+  if(a === b) return true;
+  const g = state.goals.find(x => x.id === a);
+  return !!g && seriesGoalsFor(g).some(x => x.id === b);
+}
+/* Itens ligados à meta (ou à série dela). */
+function itensDaMeta(goal){
+  const ids = new Set(seriesGoalsFor(goal).map(g => g.id));
+  return [...state.recurring.map(r => ({ sid:r.id, ref:r })), ...state.events.map(e => ({ sid:'ev:' + e.id, ref:e })), ...state.specificDateTasks.map(x => ({ sid:'task:' + x.id, ref:x }))].filter(x => ids.has(x.ref.goalId));
+}
+/* Dias em que a rotina foi feita sem contar para meta nenhuma e que cabem na meta atual. */
+function vezesSemMeta(r){
+  const L = [];
+  for(const ds of Object.keys(state.entries)){
+    const c = entry(ds, 'c-' + r.id);
+    if(!c || Object.keys(c.g).length || ds > iso(today)) continue;
+    const g = metaNoDia(r.goalId, ds);
+    if(g && (!g.month || (MONTHS.indexOf(g.month) === Number(ds.slice(5,7)) - 1 && (!Number(g.year) || Number(g.year) === Number(ds.slice(0,4)))))) L.push(ds);
+  }
+  return L;
+}
+
+/* Marcações antigas não têm 'c-'. Grava o que elas valiam pela regra antiga,
+   para os números não mudarem na atualização. Pode rodar quantas vezes for. */
+function carimbarAntigos(){
+  const antiga = (g, ds) => {
+    const irmas = state.goals.filter(x => repeatSignature(x) === repeatSignature(g)), out = {};
+    const emSerie = irmas.filter(x => x.source === 'imported').length >= 2;
+    irmas.forEach(x => {
+      if(x.entryMode === 'snapshot') return;
+      const conta = x.source === 'imported' && emSerie
+        ? MONTHS.indexOf(x.month) === Number(ds.slice(5,7)) - 1 && (!Number(x.year) || Number(x.year) === Number(ds.slice(0,4)))
+        : x.id === g.id;
+      if(conta) out[x.id] = 1;
+    });
+    return out;
+  };
+  for(const ds of Object.keys(state.entries)){
+    const day = state.entries[ds];
+    for(const k of Object.keys(day)){
+      if(k.startsWith('c-') && (day['s-' + k.slice(2)] !== 'done' || !day[k] || typeof day[k].g !== 'object' || !day[k].g)) delete day[k];
+    }
+    for(const k of Object.keys(day)){
+      if(!k.startsWith('s-') || day[k] !== 'done' || day['c-' + k.slice(2)]) continue;
+      const it = itemPorSid(k.slice(2)), g = it && it.goalId && state.goals.find(x => x.id === it.goalId), v = g ? antiga(g, ds) : {};
+      for(const id in v) v[id] = quantoVale(it);
+      day['c-' + k.slice(2)] = { g: v };
+    }
+  }
 }
 
 /* snapshotProgress — para metas tipo "valor atual" (peso, etc.)
@@ -1662,7 +1698,7 @@ function snapshotProgress(goal){
   return {
     done: current,
     target,
-    percent: Math.max(0, Math.min(100, Math.round(percent))),
+    percent: Math.max(0, Math.min(100, Math.floor(percent + 1e-9))),
     linkedCount: 0,
     snapshot: true,
     current,
@@ -1684,25 +1720,11 @@ function repeatSignature(g){
   return k.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
 }
 
-function getRepeatGroups(){
-  // Mapa signature → [goals]. Considera só metas importadas.
-  const groups = {};
-  for(const g of state.goals){
-    if(g.source !== 'imported') continue;
-    const k = repeatSignature(g);
-    (groups[k] = groups[k] || []).push(g);
-  }
-  return groups;
-}
-
+/* Série = mesma meta em meses diferentes (importada ou criada no app). */
 function seriesGoalsFor(g){
-  const sig = repeatSignature(g);
-  return state.goals.filter(x => repeatSignature(x) === sig);
-}
-
-function isPartOfSeries(g){
-  if(g.source !== 'imported') return false;
-  return seriesGoalsFor(g).filter(x => x.source === 'imported').length >= 2;
+  if(!g.month) return [g];
+  const sig = repeatSignature(g), L = state.goals.filter(x => x.month && (x.entryMode || 'sum') === (g.entryMode || 'sum') && repeatSignature(x) === sig);
+  return new Set(L.map(x => x.month + x.year)).size > 1 ? L : [g];
 }
 
 /* Retorna o conjunto de IDs de metas a esconder no Planejamento:
@@ -1713,13 +1735,15 @@ function isPartOfSeries(g){
      - esconde as outras */
 function hiddenRepeatIds(){
   const hidden = new Set();
-  const groups = getRepeatGroups();
+  const vistos = new Set();
   const todayName = MONTHS[today.getMonth()];
   const todayYear = today.getFullYear();
   const monthIdx = name => MONTHS.indexOf(name);
 
-  for(const sig of Object.keys(groups)){
-    const series = groups[sig];
+  for(const g0 of state.goals){
+    if(vistos.has(g0.id)) continue;
+    const series = seriesGoalsFor(g0);
+    series.forEach(g => vistos.add(g.id));
     if(series.length < 2) continue;  // não é série recorrente
 
     // Tenta a do mês corrente do ano corrente
@@ -1793,7 +1817,7 @@ function riskState(g){
 function daysUntilDeadline(g){
   const dl = goalDeadlineDate(g);
   if(!dl) return null;
-  return Math.ceil((dl - today) / 86400000);
+  return Math.round((new Date(dl.getFullYear(), dl.getMonth(), dl.getDate()) - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
 }
 
 /* Status final que aparece na badge da meta:
@@ -1850,7 +1874,18 @@ function setEntry(date, k, v){
   }
 }
 function status(date, id){ return entry(date, 's-' + id) || 'pending'; }
-function setStatus(date, id, v){ setEntry(date, 's-' + id, v); }
+/* Único lugar que marca um item. `q` troca a quantidade só desta vez. */
+function setStatus(date, id, v, q){
+  const antes = entry(date, 'c-' + id);
+  setEntry(date, 's-' + id, v);
+  if(v !== 'done'){ setEntry(date, 'c-' + id, ''); return; }
+  let c = antes || carimbo(date, id);
+  if(q > 0){
+    if(!Object.keys(c.g).length) c = carimbo(date, id);
+    c = { g: Object.fromEntries(Object.keys(c.g).map(k => [k, q])) };
+  }
+  setEntry(date, 'c-' + id, c);
+}
 
 function addGoal(){
   const name = $('goalName').value.trim();
@@ -1859,7 +1894,7 @@ function addGoal(){
   const unit = $('goalUnit').value.trim() || 'itens';
   const category = ($('goalCategory') ? $('goalCategory').value : '').trim();
   const entryMode = $('goalEntryMode').value || 'sum';
-  const startValue = entryMode === 'snapshot' ? Number($('goalStartValue').value) : null;
+  const startValue = entryMode === 'snapshot' && $('goalStartValue').value !== '' ? Number($('goalStartValue').value) : null;
   const month = $('goalMonth').value || '';
   const year = Number($('goalYear').value) || new Date().getFullYear();
   const deadline = $('goalDeadline').value || '';
@@ -1867,7 +1902,7 @@ function addGoal(){
   if(!Number.isFinite(target) || target <= 0){
     showToast('Informe o valor da meta (ex.: 400)'); $('goalTarget').focus(); return;
   }
-  if(entryMode === 'snapshot' && !Number.isFinite(startValue)){
+  if(entryMode === 'snapshot' && startValue === null){
     showToast('Informe o valor inicial para esse tipo de meta'); $('goalStartValue').focus(); return;
   }
   // Se houver deadline específico, deriva month/year dele para compatibilidade
@@ -1911,9 +1946,9 @@ function addEvent(){
   const goalId = $('eventGoal').value || '';
   if(!title){ showToast('Dê um título ao evento'); $('eventTitle').focus(); return; }
   if(!date){ showToast('Escolha a data do evento'); $('eventDate').focus(); return; }
-  state.events.push({ id: uuid(), title, date, time, endTime, priority, goalId });
+  state.events.push({ id: uuid(), title, date, time, endTime, priority, goalId, increment: lerQtd('event') });
   $('eventTitle').value = ''; $('eventTime').value = ''; $('eventEndTime').value = '';
-  $('eventDate').value = ''; $('eventGoal').value = '';
+  $('eventDate').value = ''; limparMeta('event');
   $('eventPriority').value = 'medium';
   save();
   renderPlan(); renderToday(); renderWeek(); renderMonth();
@@ -1931,10 +1966,10 @@ function addTask(){
   if(!title){ showToast('Dê um título à atividade'); $('taskTitle').focus(); return; }
   if(!date){ showToast('Escolha a data da atividade'); $('taskDate').focus(); return; }
   state.specificDateTasks.push({
-    id: uuid(), title, date, time, endTime, priority, goalId, createdAt: new Date().toISOString()
+    id: uuid(), title, date, time, endTime, priority, goalId, increment: lerQtd('task'), createdAt: new Date().toISOString()
   });
   $('taskTitle').value = ''; $('taskDate').value = ''; $('taskTime').value = '';
-  $('taskEndTime').value = ''; $('taskGoal').value = '';
+  $('taskEndTime').value = ''; limparMeta('task');
   $('taskPriority').value = 'medium';
   save();
   renderPlan(); renderToday(); renderWeek(); renderMonth();
@@ -1981,9 +2016,9 @@ function addRec(){
   const schedule = [{ days, start, end }];
   if(conflict(schedule)){ showToast('Já existe uma rotina nesse horário'); return; }
   state.recurring.push({
-    id: uuid(), title, goalId, priority, increment: 1, schedule
+    id: uuid(), title, goalId, priority, increment: lerQtd('rec'), schedule
   });
-  $('recTitle').value = ''; $('recStart').value = ''; $('recEnd').value = ''; $('recGoal').value = '';
+  $('recTitle').value = ''; $('recStart').value = ''; $('recEnd').value = ''; limparMeta('rec');
   document.querySelectorAll('.rec-day').forEach(cb => { cb.checked = [1,2,3,4,5].includes(Number(cb.value)); });
   save();
   renderPlan(); renderToday(); renderWeek();
@@ -2014,16 +2049,17 @@ function editRoutineSlot(routineId, dow, newStart, newEnd){
 }
 
 async function deleteGoal(id){
-  const ok = await showConfirm('Apagar esta meta? Rotinas, eventos e atividades vinculados serão desvinculados.', { label:'Apagar', danger:true });
+  const ok = await showConfirm('Apagar esta meta e o que foi registrado nela? As rotinas e atividades ligadas continuam no app.', { label:'Apagar', danger:true });
   if(!ok) return;
+  // Numa série mensal, os itens passam para outro mês em vez de se soltarem
+  const g0 = state.goals.find(g => g.id === id), irma = g0 && seriesGoalsFor(g0).find(g => g.id !== id);
   state.goals = state.goals.filter(g => g.id !== id);
-  state.recurring.forEach(r => { if(r.goalId === id) r.goalId = ''; });
-  state.events.forEach(e => { if(e.goalId === id) e.goalId = ''; });
-  (state.specificDateTasks || []).forEach(t => { if(t.goalId === id) t.goalId = ''; });
+  [...state.recurring, ...state.events, ...state.specificDateTasks].forEach(x => { if(x.goalId === id) x.goalId = irma ? irma.id : ''; });
   // Limpa entradas manuais e snapshots desta meta
   for(const d of Object.keys(state.entries)){
     delete state.entries[d]['m-' + id];
     delete state.entries[d]['v-' + id];
+    for(const k in state.entries[d]) if(k.startsWith('c-')) delete state.entries[d][k].g[id];
     if(!Object.keys(state.entries[d]).length) delete state.entries[d];
   }
   save();
@@ -2037,11 +2073,14 @@ function deleteEvent(id){
 }
 
 async function deleteRec(id){
-  const ok = await showConfirm('Apagar esta rotina? O histórico de marcações será removido.', { label:'Apagar', danger:true });
+  const ok = await showConfirm('Apagar esta rotina? O que ela já somou nas metas continua contando.', { label:'Apagar', danger:true });
   if(!ok) return;
+  const nome = (itemPorSid(id) || {}).title;
   state.recurring = state.recurring.filter(r => r.id !== id);
   for(const d of Object.keys(state.entries)){
-    delete state.entries[d]['s-' + id];
+    const c = state.entries[d]['c-' + id];
+    if(c && Object.keys(c.g).length){ c.t = nome; continue; }
+    delete state.entries[d]['s-' + id]; delete state.entries[d]['c-' + id];
     if(!Object.keys(state.entries[d]).length) delete state.entries[d];
   }
   save();
@@ -2056,7 +2095,10 @@ function logManualProgress(goalId, amount, dateStr){
   setEntry(date, 'm-' + goalId, cur + amount);
   save();
   const g = state.goals.find(x => x.id === goalId);
-  showToast(numBR(amount) + ' ' + (g && g.unit || '') + ' a mais');
+  showToast(`+${numBR(amount)} ${uni(amount, g && g.unit)}`, 4000, () => {
+    const v = Math.round(((Number(entry(date, 'm-' + goalId)) || 0) - amount) * 1e6) / 1e6;
+    setEntry(date, 'm-' + goalId, v > 0 ? v : ''); save();
+  });
 }
 
 /* updateSnapshot — registra/atualiza valor do dia para metas snapshot. */
@@ -2067,55 +2109,19 @@ function updateSnapshot(goalId, value, dateStr){
   showToast('Valor registrado');
 }
 
-/* Remove um lançamento manual específico (linha da timeline). */
-function removeEntry(date, key){
-  setEntry(date, key, '');
-  save();
-  showToast('Lançamento removido');
-}
-
-/* getEntriesForGoal — devolve a timeline de lançamentos da meta,
-   já ordenada do mais recente para o mais antigo. */
+/* Tudo que somou na meta, do mais recente para o mais antigo. */
 function getEntriesForGoal(goal){
-  const out = [];
-  // Para metas em série, considera a série inteira
-  const series = (goal.source === 'imported' && isPartOfSeries(goal)) ? seriesGoalsFor(goal) : [goal];
-  const goalIds = new Set(series.map(g => g.id));
-  // routines linked to any goal in the series
-  const allRoutines = goal.entryMode === 'snapshot' ? [] :
-    state.recurring.filter(r => goalIds.has(r.goalId));
-  const goalMonthIdx = goal.month ? MONTHS.indexOf(goal.month) : -1;
-  const goalYear = Number(goal.year) || null;
-  const seriesAware = series.length > 1;
-
-  const dates = Object.keys(state.entries).sort().reverse();
-  for(const date of dates){
-    if(seriesAware){
-      const d = new Date(date + 'T00:00:00');
-      if(d.getMonth() !== goalMonthIdx) continue;
-      if(goalYear && d.getFullYear() !== goalYear) continue;
+  const out = [], snap = goal.entryMode === 'snapshot';
+  for(const date of Object.keys(state.entries).sort().reverse()){
+    const day = state.entries[date], m = Number(day['m-' + goal.id]), v = Number(day['v-' + goal.id]);
+    if(snap){
+      if(Number.isFinite(v)) out.push({ date, key:'v-' + goal.id, kind:'snapshot', amount:v });
+      continue;
     }
-    const day = state.entries[date] || {};
-    // Manual sums
-    const m = Number(day['m-' + goal.id]);
-    if(Number.isFinite(m) && m !== 0){
-      out.push({ date, key: 'm-' + goal.id, kind: 'manual', amount: m, source: 'manual' });
-    }
-    // Snapshot
-    const v = Number(day['v-' + goal.id]);
-    if(Number.isFinite(v)){
-      out.push({ date, key: 'v-' + goal.id, kind: 'snapshot', amount: v, source: 'snapshot' });
-    }
-    // Routines
-    for(const r of allRoutines){
-      if(day['s-' + r.id] === 'done'){
-        out.push({ date, key: 's-' + r.id, kind: 'routine', amount: Number(r.increment) || 1, source: r.title, routineId: r.id });
-      }
-    }
-    // Eventos e atividades vinculados
-    for(const x of [...state.events.map(e => [e, 's-ev:']), ...(state.specificDateTasks || []).map(t => [t, 's-task:'])]){
-      if(goal.entryMode !== 'snapshot' && goalIds.has(x[0].goalId) && day[x[1] + x[0].id] === 'done')
-        out.push({ date, key: x[1] + x[0].id, kind: 'routine', amount: 1, source: x[0].title });
+    if(m > 0) out.push({ date, key:'m-' + goal.id, kind:'manual', amount:m });
+    for(const k in day){
+      const q = k.startsWith('c-') && day[k].g[goal.id];
+      if(q) out.push({ date, key:k, kind:'item', amount:q, source:(itemPorSid(k.slice(2)) || {}).title || day[k].t || 'Item apagado' });
     }
   }
   return out;
@@ -2171,6 +2177,8 @@ function extendDeadline(goalId, months){
   } else {
     dl = new Date(dl.getFullYear(), dl.getMonth() + 1 + m, 0);
   }
+  // Se já venceu há tempos, um mês a mais ainda cairia no passado
+  if(dl < today) dl = new Date(today.getFullYear(), today.getMonth() + 1, 0);
   g.deadline = iso(dl);
   g.month = MONTHS[dl.getMonth()];
   g.year = dl.getFullYear();
@@ -2186,7 +2194,12 @@ function extendDeadline(goalId, months){
 function editGoal(goalId, patch){
   const g = state.goals.find(x => x.id === goalId);
   if(!g) return;
-  if(patch.name !== undefined) g.name = String(patch.name).trim() || g.name;
+  // Nome e categoria identificam a série: mudam em todos os meses dela
+  const serie = seriesGoalsFor(g);
+  serie.forEach(x => {
+    if(patch.name !== undefined) x.name = String(patch.name).trim() || x.name;
+    if(patch.category !== undefined) x.category = String(patch.category).trim() || null;
+  });
   if(patch.target !== undefined){
     const t = Number(patch.target);
     // Permite 0 só pra reset; >0 para metas normais. Snapshot pode ser qualquer número.
@@ -2215,13 +2228,14 @@ function editGoal(goalId, patch){
         g.year = dl.getFullYear();
       }
     } else {
-      // Permite limpar a data específica e voltar ao prazo por mês
+      // O mês veio da data; sem ela, a meta fica sem prazo
+      if(g.deadline) g.month = g.year = null;
       g.deadline = null;
     }
   }
   g.updatedAt = new Date().toISOString();
   save();
-  showToast('Meta salva');
+  showToast(serie.length > 1 && (patch.name !== undefined || patch.category !== undefined) ? `Meta salva. Nome e categoria valem para os ${serie.length} meses` : 'Meta salva');
 }
 
 /* ============================================================
@@ -2342,7 +2356,10 @@ function loadStateForCurrent_postProcess(){
       delete r.days; delete r.start; delete r.end;
     }
   });
+  carimbarAntigos();
 }
+/* Outra aba ou janela salvou: usa os dados dela em vez de gravar por cima. */
+addEventListener('storage', e => { if(currentUser() && e.key === stateKey(currentUser())){ loadStateForCurrent(); renderAll(); } });
 
 function updateBackupStatus(){ refreshSettings(); }
 
@@ -2370,6 +2387,8 @@ const numBR = n => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: 2 
 const DIAS = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const dataCurta = ds => { const d = dataDe(ds); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3).toLowerCase()}`; };
+/* "+1 treino", "+3 treinos": a unidade é digitada no plural. */
+const uni = (q, u) => { u = u || ''; return Number(q) !== 1 ? u : /^meses$/i.test(u) ? 'mês' : u.replace(/ões$/i, 'ão').replace(/([aeiou])ns$/i, '$1m').replace(/([rz])es$/i, '$1').replace(/([^s])s$/i, '$1'); };
 const vibra = n => { try{ navigator.vibrate && navigator.vibrate(n); }catch{} };
 
 function diaRelativo(ds){
@@ -2383,7 +2402,7 @@ function itensDe(ds){
   recurringFor(ds).forEach(o => L.push({ tipo:'rec', id:o.routine.id, ref:o.routine, sid:o.routine.id, nome:o.routine.title, ini:o.slot.start || '', fim:o.slot.end || '', dow:o.dow }));
   eventsFor(ds).forEach(e => L.push({ tipo:'event', id:e.id, ref:e, sid:'ev:' + e.id, nome:e.title, ini:e.time || '', fim:e.endTime || '' }));
   tasksFor(ds).forEach(t => L.push({ tipo:'task', id:t.id, ref:t, sid:'task:' + t.id, nome:t.title, ini:t.time || '', fim:t.endTime || '' }));
-  L.forEach(i => { i.st = status(ds, i.sid); i.meta = i.ref.goalId ? state.goals.find(g => g.id === i.ref.goalId) : null; });
+  L.forEach(i => { i.st = status(ds, i.sid); const c = contouPara(ds, i.sid); i.meta = i.st === 'done' ? c && c.meta : metaNoDia(i.ref.goalId, ds); });
   return L.sort((a, b) => (a.ini || '99').localeCompare(b.ini || '99') || a.nome.localeCompare(b.nome));
 }
 /* Cancelado não conta contra o dia. */
@@ -2400,13 +2419,31 @@ function streakCount(){
   return n;
 }
 
-/* Opções de meta para os formulários: nas séries mensais, só a do mês. */
+/* Metas que um item pode somar. Uma série mensal aparece uma vez só. */
 function goalOptionsHTML(sel){
-  const esconde = hiddenRepeatIds();
-  return '<option value="">Nenhuma</option>' + state.goals
-    .filter(g => g.id === sel || (!esconde.has(g.id) && g.status !== 'archived'))
-    .map(g => `<option value="${esc(g.id)}" ${g.id === sel ? 'selected' : ''}>${esc(g.name + (g.month ? ' · ' + g.month : ''))}</option>`).join('');
+  const esconde = hiddenRepeatIds(), at = sel && state.goals.find(g => g.id === sel), serieSel = at ? new Set(seriesGoalsFor(at).map(g => g.id)) : new Set();
+  return '<option value="">Nenhuma</option>' + state.goals.filter(g => {
+    if(esconde.has(g.id)) return false;
+    if(serieSel.has(g.id)) return true;
+    return g.entryMode !== 'snapshot' && (seriesGoalsFor(g).length > 1 || (g.status !== 'archived' && g.outcome !== 'failed'));
+  }).map(g => `<option value="${esc(g.id)}" ${serieSel.has(g.id) ? 'selected' : ''}>${esc(g.name + (g.entryMode === 'snapshot' ? ' · não soma' : seriesGoalsFor(g).length > 1 ? ' · todo mês' : g.month ? ' · ' + g.month : ''))}</option>`).join('');
 }
+/* Campo "Conta para a meta" com a quantidade, igual em todos os formulários. */
+function metaCamposHTML(id, sel, q){
+  const g = sel && state.goals.find(x => x.id === sel);
+  return `<label class="campo dois">Conta para a meta<select id="${id}Goal" name="goalId" data-meta="${id}">${goalOptionsHTML(sel)}</select></label>
+    <label class="campo dois" ${g && g.entryMode !== 'snapshot' ? '' : 'hidden'}><span id="${id}QtdT">${rotuloQtd(g)}</span><input id="${id}Qtd" name="increment" type="number" step="any" min="0" inputmode="decimal" value="${q || 1}"></label>`;
+}
+const rotuloQtd = g => 'Quanto soma cada vez' + (g && g.unit ? ` (${esc(g.unit)})` : '');
+const lerQtd = id => Number($(id + 'Qtd').value) > 0 ? Number($(id + 'Qtd').value) : 1;
+function limparMeta(id){ $(id + 'Meta').innerHTML = metaCamposHTML(id, '', 1); }
+document.addEventListener('change', e => {
+  const s = e.target.closest('[data-meta]');
+  if(!s) return;
+  const g = state.goals.find(x => x.id === s.value), id = s.dataset.meta;
+  $(id + 'Qtd').parentNode.hidden = !g || g.entryMode === 'snapshot';
+  $(id + 'QtdT').innerHTML = rotuloQtd(g);
+});
 
 /* ---------- Anéis e barras que lembram o valor anterior ---------- */
 const anteriores = new Map();
@@ -2558,11 +2595,18 @@ function desenharFoco(){
     (venc ? `<div class="cartao linhas"><button data-a="vencidas"><div class="m"><b>${plural(venc, 'meta venceu', 'metas venceram')} sem decisão</b><small>Conclua, estenda o prazo ou encerre</small></div>${seta}</button></div>` : '');
 }
 
+/* Diz na hora quanto a marcação somou, e onde. */
+function avisarMeta(ds, sid){
+  const c = contouPara(ds, sid);
+  if(c) showToast(`+${numBR(c.q)} ${uni(c.q, c.meta.unit)} em ${c.meta.name}`);
+}
+
 /* Marcar: a folha sai do botão e voa até o vaso. */
-function definirStatus(sid, novo, origem){
+function definirStatus(sid, novo, origem, q){
   const ds = diaSel(), antes = resumoDe(ds), veio = origem && origem.getBoundingClientRect();
   marcado = sid;
-  setStatus(ds, sid, novo === 'pending' ? '' : novo);
+  setStatus(ds, sid, novo === 'pending' ? '' : novo, q);
+  avisarMeta(ds, sid);
   const depois = resumoDe(ds), completo = depois.total > 0 && depois.pct === 1 && antes.pct < 1;
   save(); vibra(novo === 'done' ? 12 : 6);
   const alvo = document.querySelector('#cenaHoje .galho');
@@ -2620,6 +2664,11 @@ let periodo = 'week', diaMes = hojeIso();
 function linhaAgenda(i, ds){
   return `<p><time>${i.ini || '–'}</time><span class="${status(ds, i.sid) === 'done' ? 'f' : ''}">${esc(i.nome)}</span></p>`;
 }
+/* Dia que já passou: quanto foi feito e o que ficou para trás. */
+function resumoPassado(L){
+  const f = L.filter(i => i.st === 'done').length, falta = L.filter(i => i.st !== 'done').map(i => esc(i.nome));
+  return `<span><b>${f === L.length ? 'Tudo feito' : `${f} de ${L.length} feitas`}</b>${falta.length ? `<small>Faltou ${falta.slice(0, 2).join(', ')}${falta.length > 2 ? ` e mais ${falta.length - 2}` : ''}</small>` : ''}</span>`;
+}
 function desenharAgenda(){
   document.querySelectorAll('[data-a=periodo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === periodo));
   const hj = hojeIso(), box = $('agendaCorpo');
@@ -2628,7 +2677,7 @@ function desenharAgenda(){
     $('agendaTitulo').textContent = `${dataCurta(ini)} a ${dataCurta(fim)}`;
     box.innerHTML = `<div class="sem">${[0,1,2,3,4,5,6].map(n => {
       const ds = maisDias(ini, n), L = itensDe(ds).filter(i => i.st !== 'canceled'), d = dataDe(ds);
-      return `<button class="sem-d cartao${ds === hj ? ' hoje' : ''}" style="--n:${n}" data-a="abrirDia" data-d="${ds}"><span class="sem-n">${WD[d.getDay()]}<b>${d.getDate()}</b></span><span class="sem-l">${L.length ? L.map(i => linhaAgenda(i, ds)).join('') : '<span class="nota">Livre</span>'}</span></button>`;
+      return `<button class="sem-d cartao${ds === hj ? ' hoje' : ''}" style="--n:${n}" data-a="abrirDia" data-d="${ds}"><span class="sem-n">${WD[d.getDay()]}<b>${d.getDate()}</b></span><span class="sem-l">${L.length && ds < hj ? resumoPassado(L) : L.length ? L.map(i => linhaAgenda(i, ds)).join('') : '<span class="nota">Livre</span>'}</span></button>`;
     }).join('')}</div>`;
   } else {
     $('agendaTitulo').textContent = `${MONTHS[curM]} de ${curY}`;
@@ -2663,14 +2712,14 @@ function prazoMeta(g, e){
   if(e === 'done' || e === 'failed' || e === 'canceled') return `<span class="etq ${e}">${ST_TXT[e]}</span>`;
   const n = daysUntilDeadline(g);
   if(n == null) return '';
-  const t = e === 'overdue' ? `Venceu ${dataCurta(iso(goalDeadlineDate(g)))}` : n <= 1 ? 'Último dia' : n <= 31 ? `Faltam ${n} dias` : `Até ${dataCurta(iso(goalDeadlineDate(g)))}`;
+  const t = e === 'overdue' ? `Venceu ${dataCurta(iso(goalDeadlineDate(g)))}` : n <= 0 ? 'Último dia' : n === 1 ? 'Falta 1 dia' : n <= 31 ? `Faltam ${n} dias` : `Até ${dataCurta(iso(goalDeadlineDate(g)))}`;
   return `<span class="etq ${e}">${t}</span>`;
 }
 function metaHTML(g, pre){
   const p = progressOf(g), e = effectiveStatus(g), fim = ['done','failed','canceled'].includes(e), pz = prazoMeta(g, e);
   return `<div class="meta cartao${fim ? ' fim' : ''}"><button class="meta-c" data-a="meta" data-id="${esc(g.id)}">
     <span class="anel-n">${anel(pre + g.id, p.percent, 52, 5, corMeta(g, e))}<b>${p.percent}%</b></span>
-    <span class="m"><b>${esc(g.name)}</b><small>${valorMeta(g, p)}${pz ? ' · ' + pz : ''}</small></span></button>
+    <span class="m"><b>${esc(g.name)}</b><small>${valorMeta(g, p)}</small>${pz ? `<small>${pz}</small>` : ''}</span></button>
     ${!fim && e !== 'overdue' && g.entryMode !== 'snapshot' ? `<button class="bt p" data-a="maisUm" data-id="${esc(g.id)}" aria-label="Somar 1 em ${esc(g.name)}">+1</button>` : ''}</div>`;
 }
 function desenharMetas(){
@@ -2681,7 +2730,7 @@ function desenharMetas(){
   }
   const y = today.getFullYear(), m = today.getMonth(), T = state.goals.map(g => ({ g, e: effectiveStatus(g), dl: goalDeadlineDate(g) }));
   const abertos = [...box.querySelectorAll('details.mes-m')].reduce((o, d) => (o[d.dataset.k] = d.open, o), {});
-  const doMes = T.filter(x => x.e !== 'canceled' && (x.dl ? x.dl.getFullYear() === y && x.dl.getMonth() === m : x.e === 'active'));
+  const doMes = T.filter(x => x.e !== 'canceled' && x.dl && x.dl.getFullYear() === y && x.dl.getMonth() === m);
   const med = doMes.length ? Math.round(doMes.reduce((a, x) => a + (x.e === 'done' ? 100 : progressOf(x.g).percent), 0) / doMes.length) : 0;
   const ok = doMes.filter(x => x.e === 'done').length, risco = doMes.filter(x => x.e === 'at-risk').length;
   const F = [['all','Todas'],['active','Em andamento'],['at-risk','Prazo perto'],['overdue','Vencidas'],['done','Concluídas'],['failed','Não feitas'],['canceled','Canceladas']]
@@ -2709,8 +2758,16 @@ function desenharMetas(){
 let metaAberta = null, verLanc = false, editaMeta = false;
 function lancamentosHTML(g){
   const L = getEntriesForGoal(g);
-  return L.length ? L.slice(0, 60).map(x => `<p><time>${dataCurta(x.date)}</time><span>${x.kind === 'snapshot' ? numBR(x.amount) : '+' + numBR(x.amount)} ${esc(g.unit || '')}${x.kind === 'routine' ? ` · ${esc(x.source)}` : ''}</span><button class="bt-ic" data-a="tirarLanc" data-d="${x.date}" data-k="${esc(x.key)}" aria-label="Remover lançamento">${ic('lixo')}</button></p>`).join('') : '<p class="nota">Nada registrado ainda.</p>';
+  return L.length ? L.slice(0, 60).map(x => `<p><time>${dataCurta(x.date)}</time><span>${x.kind === 'snapshot' ? numBR(x.amount) : '+' + numBR(x.amount)} ${esc(uni(x.amount, g.unit))}${x.kind === 'item' ? ` · ${esc(x.source)}` : ''}</span><button class="bt-ic" data-a="tirarLanc" data-d="${x.date}" data-k="${esc(x.key)}" aria-label="Remover lançamento">${ic('lixo')}</button></p>`).join('') : '<p class="nota">Nada registrado ainda.</p>';
 }
+/* O que soma nesta meta, e como ligar mais coisas a ela. */
+function ligadosHTML(g){
+  const hj = hojeIso(), L = itensDaMeta(g).filter(x => !x.ref.date || (x.ref.date >= hj && status(x.ref.date, x.sid) !== 'done')).slice(0, 12);
+  const livres = state.recurring.filter(r => !mesmaMeta(g.id, r.goalId));
+  return `<div class="soma"><h3 class="sec">O que soma aqui</h3>${L.length ? `<div class="linhas">${L.map(x => `<button ${x.ref.date ? `data-a="avulso" data-k="${esc(x.sid)}" data-d="${esc(x.ref.date)}"` : `data-a="rotina" data-id="${esc(x.sid)}"`}><div class="m"><b>${esc(x.ref.title)}</b><small>+${numBR(quantoVale(x.ref))} ${esc(uni(quantoVale(x.ref), g.unit))} ${x.ref.date ? '· ' + diaRelativo(x.ref.date) : 'cada vez'}</small></div>${seta}</button>`).join('')}</div>` : '<p class="nota">Ligue uma rotina ou atividade e ela soma sozinha quando você marcar como feita.</p>'}
+    <div class="grade">${livres.length ? `<label class="campo">Ligar uma rotina<select data-ligar="${esc(g.id)}"><option value="">Escolher</option>${livres.map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('')}</select></label>` : `<button class="bt" data-a="criar" data-tipo="rec" data-meta="${esc(g.id)}">${ic('mais')}Rotina</button>`}<button class="bt" style="align-self:end;min-height:48px" data-a="criar" data-tipo="task" data-meta="${esc(g.id)}">${ic('mais')}Atividade</button></div></div>`;
+}
+document.addEventListener('change', e => { const s = e.target.closest('[data-ligar]'); if(s && s.value) editarRotina(s.value, s.dataset.ligar); });
 function desenharMetaAberta(){
   const g = state.goals.find(x => x.id === metaAberta);
   if(!g){ fecharFolha(); return; }
@@ -2730,11 +2787,12 @@ function desenharMetaAberta(){
   x.innerHTML = `
     <div style="display:grid;gap:11px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span class="num" style="font-size:2.3rem;font-weight:560;line-height:1" data-num="${p.percent}" data-chave="det${id}" data-suf="%">${p.percent}%</span><span class="nota" style="text-align:right">${valorMeta(g, p)}</span></div>
       <div class="barra"><i style="--cor:${corMeta(g, e)};width:${anteriores.get('b' + g.id) ?? 0}%" data-larg="${p.percent}"></i></div>
-      <p class="nota">${[pz, dif ? `${dif > 0 ? '+' : '−'}${numBR(Math.abs(dif))} ${esc(g.unit || '')} desde o início` : '', p.missingStart ? 'Defina o valor inicial em Editar' : '', p.linkedCount ? plural(p.linkedCount, 'item da rotina conta aqui', 'itens da rotina contam aqui') : '', g.category ? esc(g.category) : ''].filter(Boolean).join(' · ')}</p></div>
+      <p class="nota">${[pz, dif ? `${dif > 0 ? '+' : '−'}${numBR(Math.abs(dif))} ${esc(g.unit || '')} desde o início` : '', p.missingStart ? 'Defina o valor inicial em Editar' : '', g.category ? esc(g.category) : ''].filter(Boolean).join(' · ')}</p></div>
     ${e === 'overdue' ? `<div class="aviso r"><span>O prazo passou. Conclua, encerre ou dê mais tempo.</span><div class="par"><button class="bt p" data-a="estender" data-id="${id}">Mais um mês</button><button class="bt p" data-a="editarMeta">Outra data</button></div></div>` : ''}
     ${g.outcome === 'failed' ? `<div class="aviso"><span>${g.failReason ? esc(g.failReason) : 'Sem motivo anotado.'}</span><button class="bt p" data-a="motivo" data-id="${id}">Editar motivo</button></div>` : ''}
     ${vivo ? `<form class="reg" data-form="registro"><label class="campo">${snap ? 'Valor de hoje' : 'Registrar hoje'}<input name="v" type="number" step="any" inputmode="decimal" placeholder="${esc(g.unit || 'quantidade')}"></label><button class="bt forte">Registrar</button>${snap ? '' : `<button type="button" class="bt" data-a="maisUm" data-id="${id}">+1</button>`}</form>` : ''}
     <div class="escolhas" role="group" aria-label="Situação">${[['pending','volta','Andamento'],['done','ok','Concluída'],['failed','x','Não feita'],['canceled','traco','Cancelada']].map(([k, i, t]) => `<button class="e-${k}" data-a="situacao" data-id="${id}" data-o="${k}" aria-pressed="${(g.outcome || 'pending') === k}">${ic(i)}${t}</button>`).join('')}</div>
+    ${snap || !vivo ? '' : ligadosHTML(g)}
     <details class="mais" id="lancs" ${verLanc ? 'open' : ''}><summary>${ic('dir')}Lançamentos</summary><div class="lanc">${lancamentosHTML(g)}</div></details>
     <div class="par"><button class="bt" data-a="editarMeta">${ic('lapis')}Editar</button><button class="bt perigo" data-a="apagarMeta" data-id="${id}">${ic('lixo')}Apagar</button></div>`;
   anteriores.set('b' + g.id, p.percent);
@@ -2780,7 +2838,7 @@ function desenharPlano(){
   const fut = av.filter(x => x.date >= hj), pas = av.filter(x => x.date < hj).reverse();
   $('planoCorpo').innerHTML = (state.recurring.length ? `<div class="rots">${state.recurring.map(r => {
       const g = r.goalId && state.goals.find(x => x.id === r.goalId), H = historicoDe(r), val = H.filter(x => x !== 'canceled'), pc = val.length ? Math.round(val.filter(x => x === 'done').length / val.length * 100) : null;
-      return `<button class="rot cartao toque" data-a="rotina" data-id="${esc(r.id)}"><div class="rot-c"><div><b>${esc(r.title)}</b>${(r.schedule || []).map(s => `<small>${diasTxt(s.days || [])}${s.start ? ` · ${esc(s.start)}${s.end ? ' às ' + esc(s.end) : ''}` : ''}</small>`).join('')}${g ? `<small>Conta para ${esc(g.name)}</small>` : ''}</div>
+      return `<button class="rot cartao toque" data-a="rotina" data-id="${esc(r.id)}"><div class="rot-c"><div><b>${esc(r.title)}</b>${(r.schedule || []).map(s => `<small>${diasTxt(s.days || [])}${s.start ? ` · ${esc(s.start)}${s.end ? ' às ' + esc(s.end) : ''}` : ''}</small>`).join('')}${g ? `<small>+${numBR(quantoVale(r))} ${esc(uni(quantoVale(r), g.unit))} em ${esc(g.name)}</small>` : ''}</div>
         ${pc != null ? `<div class="rot-p"><span class="num">${pc}%</span><small>feito</small></div>` : ''}</div>${H.length ? `<div class="hist" aria-hidden="true">${H.map(x => `<i class="${x}"></i>`).join('')}</div>` : ''}</button>`;
     }).join('')}</div>` : `<div class="cartao vazio"><h3>Nenhuma rotina ainda</h3><p class="nota">O que se repete toda semana entra aqui e aparece sozinho no dia certo.</p><button class="bt forte" data-a="criar" data-tipo="rec">${ic('mais')}Criar rotina</button></div>`) +
     (fut.length ? `<h3 class="sec">Próximos<small>${plural(fut.length, 'item', 'itens')}</small></h3><div class="cartao linhas">${fut.slice(0, 40).map(linha).join('')}</div>` : '') +
@@ -2789,36 +2847,36 @@ function desenharPlano(){
 const pickDias = (nome, sel) => [1,2,3,4,5,6,0].map(d => `<label><input type="checkbox" ${nome} value="${d}" ${sel.includes(d) ? 'checked' : ''}>${WD[d]}</label>`).join('');
 const optPrio = p => ['low','medium','high'].map(k => `<option value="${k}" ${(p || 'medium') === k ? 'selected' : ''}>${PRIO_PT[k]}</option>`).join('');
 const slotHTML = s => `<div class="slot"><div class="dias">${pickDias('class="sd"', s.days || [])}</div><div class="grade"><label class="campo">Começa às<input type="time" class="si" value="${esc(s.start || '')}"></label><label class="campo">Termina às<input type="time" class="sf" value="${esc(s.end || '')}"></label></div></div>`;
-function editarRotina(id){
+function editarRotina(id, meta){
   const r = state.recurring.find(x => x.id === id);
   if(!r) return;
   abrirFolha('Editar rotina', `<form data-form="editaRot" data-id="${esc(id)}" style="display:grid;gap:18px">
     <label class="campo">Nome<input name="title" value="${esc(r.title)}"></label><div id="slots" style="display:grid;gap:16px">${(r.schedule || []).map(slotHTML).join('')}</div>
     <button type="button" class="lk" data-a="maisSlot" style="justify-self:start">Outro horário em outros dias</button>
-    <div class="grade"><label class="campo">Conta para a meta<select name="goalId">${goalOptionsHTML(r.goalId || '')}</select></label><label class="campo">Prioridade<select name="priority">${optPrio(r.priority)}</select></label></div>
+    <div class="grade">${metaCamposHTML('ed', meta || r.goalId || '', r.increment)}<label class="campo dois">Prioridade<select name="priority">${optPrio(r.priority)}</select></label></div>
     <button class="bt forte">Salvar rotina</button><button type="button" class="bt perigo" data-a="apagarRotina" data-id="${esc(id)}">${ic('lixo')}Apagar rotina</button></form>`);
 }
 
 /* ---------- Folha de um item do dia ---------- */
 let itemAberto = null;
-const refDe = sid => sid.startsWith('ev:') ? state.events.find(e => 'ev:' + e.id === sid) : sid.startsWith('task:') ? state.specificDateTasks.find(t => 'task:' + t.id === sid) : state.recurring.find(r => r.id === sid);
 function abrirItem(sid, ds){
   const i = itensDe(ds).find(x => x.sid === sid);
   if(!i) return;
   itemAberto = { sid, ds };
-  const g = i.meta, soma = g && g.entryMode !== 'snapshot' && g.status !== 'archived' && !['done','canceled'].includes(g.outcome);
-  abrirFolha(i.nome, `<p class="nota" style="margin-top:-6px">${[cap(diaRelativo(ds)), fmtTimeRange(i.ini, i.fim), g ? 'conta para ' + esc(g.name) : ''].filter(Boolean).join(' · ')}</p>
-    <div class="escolhas" role="group" aria-label="Situação">${[['done','ok','Feito'],['missed','x','Não fiz'],['canceled','traco','Cancelar'],['pending','volta','Pendente']].map(([k, c, t]) => `<button class="e-${k}" data-a="status" data-s="${k}" aria-pressed="${i.st === k}">${ic(c)}${t}</button>`).join('')}</div>
-    ${soma ? `<form class="reg" data-form="extra" data-id="${esc(g.id)}"><label class="campo">Somar na meta<input name="v" type="number" step="any" inputmode="decimal" placeholder="${esc(g.unit || 'quantidade')}"></label><button class="bt forte">Somar</button></form>` : ''}
+  const g = i.meta || metaNoDia(i.ref.goalId, ds), c = contouPara(ds, sid), lig = i.ref.goalId && state.goals.find(x => x.id === i.ref.goalId);
+  const semMeta = lig && !g ? (lig.entryMode === 'snapshot' ? `${esc(lig.name)} é medida pelo valor atual. Registre o valor na própria meta.` : `${esc(lig.name)} não tem meta para ${MONTHS[dataDe(ds).getMonth()].toLowerCase()}, então não vai somar.`) : '';
+  abrirFolha(i.nome, `<p class="nota" style="margin-top:-6px">${[cap(diaRelativo(ds)), fmtTimeRange(i.ini, i.fim), c ? `somou ${numBR(c.q)} ${esc(uni(c.q, c.meta.unit))} em ${esc(c.meta.name)}` : i.st === 'done' && g ? `não somou em ${esc(g.name)}` : g ? 'conta para ' + esc(g.name) : ''].filter(Boolean).join(' · ')}</p>${semMeta ? `<div class="aviso"><span>${semMeta}</span></div>` : ''}
+    <div class="escolhas" role="group" aria-label="Situação">${[['done','ok','Feito'],['missed','x','Não fiz'],['canceled','traco','Cancelado'],['pending','volta','Pendente']].map(([k, c, t]) => `<button class="e-${k}" data-a="status" data-s="${k}" aria-pressed="${i.st === k}">${ic(c)}${t}</button>`).join('')}</div>
+    ${g ? `<form class="reg" data-form="quanto"><label class="campo">Quanto fez${g.unit ? ` (${esc(g.unit)})` : ''}<input name="v" type="number" step="any" min="0" inputmode="decimal" value="${c ? c.q : quantoVale(i.ref)}"></label><button class="bt forte">${c ? 'Corrigir' : i.st === 'done' ? 'Somar na meta' : 'Marcar feito'}</button></form>` : ''}
     ${i.tipo === 'rec' ? `<form class="grade" data-form="horario" data-id="${esc(i.id)}" data-dow="${i.dow}"><label class="campo">Começa às<input name="i" type="time" value="${esc(i.ini)}" required></label><label class="campo">Termina às<input name="f" type="time" value="${esc(i.fim)}"></label><button class="bt dois">Mudar horário de ${DIAS[i.dow]}</button></form>
       <button class="bt" data-a="rotina" data-id="${esc(i.id)}">${ic('lapis')}Editar rotina inteira</button>`
-    : `<form class="grade" data-form="editaAvulso"><label class="campo dois">Nome<input name="title" value="${esc(i.nome)}"></label><label class="campo dois">Dia<input name="date" type="date" value="${esc(i.ref.date)}"></label><label class="campo">Começa às<input name="time" type="time" value="${esc(i.ini)}"></label><label class="campo">Termina às<input name="endTime" type="time" value="${esc(i.fim)}"></label><label class="campo">Prioridade<select name="priority">${optPrio(i.ref.priority)}</select></label><label class="campo">Conta para a meta<select name="goalId">${goalOptionsHTML(i.ref.goalId || '')}</select></label>
+    : `<form class="grade" data-form="editaAvulso"><label class="campo dois">Nome<input name="title" value="${esc(i.nome)}"></label><label class="campo dois">Dia<input name="date" type="date" value="${esc(i.ref.date)}"></label><label class="campo">Começa às<input name="time" type="time" value="${esc(i.ini)}"></label><label class="campo">Termina às<input name="endTime" type="time" value="${esc(i.fim)}"></label><label class="campo dois">Prioridade<select name="priority">${optPrio(i.ref.priority)}</select></label>${metaCamposHTML('ed', i.ref.goalId || '', i.ref.increment)}
       <div class="par dois"><button type="button" class="bt perigo" data-a="apagarAvulso">${ic('lixo')}Apagar</button><button class="bt forte">Salvar</button></div></form>`}`);
 }
-function comDesfazer(msg, fazer){
-  const copia = JSON.stringify(state);
+/* `desfazer` repõe só o que saiu, sem voltar atrás no que veio depois. */
+function comDesfazer(msg, fazer, desfazer){
   fazer(); save();
-  showToast(msg, 5500, () => { state = JSON.parse(copia); save(); });
+  showToast(msg, 5500, () => { desfazer(); save(); });
 }
 
 /* ============================================================
@@ -2826,6 +2884,20 @@ function comDesfazer(msg, fazer){
    O botão Voltar do Android fecha a folha, não o app.
    ============================================================ */
 let folhaOn = null, focoAntes = null;
+/* Sem isto, o history.back() que fecha a folha devolve a rolagem antiga. */
+history.scrollRestoration = 'manual';
+/* No iPhone o teclado cobre a página em vez de encolhê-la: a folha sobe junto. */
+if(window.visualViewport){
+  const vv = visualViewport, ajusta = () => {
+    const k = vv.scale > 1.05 ? 0 : Math.round(innerHeight - vv.height - vv.offsetTop);
+    raiz.style.setProperty('--teclado', (k > 80 ? k : 0) + 'px');
+  };
+  vv.addEventListener('resize', ajusta); vv.addEventListener('scroll', ajusta);
+}
+document.addEventListener('focusin', e => {
+  if(e.target.matches('.folha input:not([type=checkbox]),.folha select,.folha textarea') && matchMedia('(pointer:coarse)').matches)
+    setTimeout(() => { if(document.activeElement === e.target) e.target.scrollIntoView({ block:'center', behavior:parado() ? 'auto' : 'smooth' }); }, 300);
+});
 function mostrarFolha(el){
   if(folhaOn === el) return;
   if(folhaOn) folhaOn.classList.remove('on');
@@ -2839,7 +2911,7 @@ function mostrarFolha(el){
 function abrirFolha(titulo, html){
   metaAberta = null;
   $('folhaT').textContent = titulo; $('folhaX').innerHTML = html;
-  mostrarFolha($('folha'));
+  mostrarFolha($('folha')); $('folhaX').scrollTop = 0;
 }
 function fecharFolha(doVoltar){
   if(!folhaOn) return;
@@ -2873,8 +2945,9 @@ function escolherTipo(t){
   document.querySelectorAll('[data-a=tipo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === t));
   document.querySelectorAll('#folhaCriar form').forEach(f => { f.hidden = f.dataset.form !== t; });
 }
-function abrirCriar(tipo){
-  ['recGoal','eventGoal','taskGoal'].forEach(id => { const v = $(id).value; $(id).innerHTML = goalOptionsHTML(v); });
+function abrirCriar(tipo, meta){
+  ['rec','event','task'].forEach(id => { $(id + 'Meta').innerHTML = metaCamposHTML(id, meta || $(id + 'Goal')?.value || '', meta ? 1 : $(id + 'Qtd')?.value || 1); });
+  metaAberta = null;
   const base = telaAtual === 'agenda' && periodo === 'month' ? diaMes : telaAtual === 'today' ? diaSel() : hojeIso();
   $('taskDate').value = $('eventDate').value = base;
   $('cats').innerHTML = [...new Set([...Object.keys(CATEGORY_COLORS), ...state.goals.map(g => g.category).filter(Boolean)])].map(c => `<option value="${esc(c)}">`).join('');
@@ -2894,34 +2967,45 @@ const formularios = {
     if(d.get('v') === '' || !Number.isFinite(v) || (g.entryMode !== 'snapshot' && v <= 0)){ showToast('Digite um número'); return; }
     g.entryMode === 'snapshot' ? updateSnapshot(g.id, v, hojeIso()) : logManualProgress(g.id, v, hojeIso());
   },
-  extra(d, f){
+  quanto(d){
     const v = Number(d.get('v'));
     if(!(v > 0)){ showToast('Digite um número maior que zero'); return; }
-    logManualProgress(f.dataset.id, v, itemAberto.ds); fecharFolha();
+    mudarStatus('done', v);
   },
   horario(d, f){ editRoutineSlot(f.dataset.id, Number(f.dataset.dow), d.get('i'), d.get('f')); fecharFolha(); },
   editaAvulso(d){
-    const r = refDe(itemAberto.sid), titulo = d.get('title').trim(), { sid, ds } = itemAberto;
+    const r = itemPorSid(itemAberto.sid), titulo = d.get('title').trim(), { sid, ds } = itemAberto;
     if(!titulo || !d.get('date')){ showToast(titulo ? 'Escolha o dia' : 'Dê um nome'); return; }
-    if(d.get('date') !== ds){ const s = status(ds, sid); setStatus(ds, sid, ''); if(s !== 'pending') setStatus(d.get('date'), sid, s); }
-    Object.assign(r, { title:titulo, date:d.get('date'), time:d.get('time'), endTime:d.get('endTime'), priority:d.get('priority'), goalId:d.get('goalId') });
+    const s = status(ds, sid), c = contouPara(ds, sid), inc = Number(d.get('increment')) || 1;
+    const mudou = d.get('date') !== ds || inc !== quantoVale(r) || !(d.get('goalId') === (r.goalId || '') || mesmaMeta(d.get('goalId'), r.goalId));
+    const q = c && inc === quantoVale(r) ? c.q : undefined;      // quantidade corrigida à mão continua valendo
+    Object.assign(r, { title:titulo, date:d.get('date'), time:d.get('time'), endTime:d.get('endTime'), priority:d.get('priority'), goalId:d.get('goalId'), increment:inc });
+    if(mudou){ setStatus(ds, sid, ''); if(s !== 'pending') setStatus(r.date, sid, s, q); }
     save(); fecharFolha(); showToast('Alterações salvas');
   },
-  editaRot(d, f){
+  async editaRot(d, f){
     const r = state.recurring.find(x => x.id === f.dataset.id), titulo = d.get('title').trim();
     const sch = [...f.querySelectorAll('.slot')].map(s => ({ days:[...s.querySelectorAll('.sd:checked')].map(x => Number(x.value)), start:s.querySelector('.si').value, end:s.querySelector('.sf').value })).filter(s => s.days.length);
     if(!titulo || !sch.length){ showToast(titulo ? 'Escolha pelo menos um dia' : 'Dê um nome'); return; }
     const vistos = sch.flatMap(s => s.days);
     if(new Set(vistos).size !== vistos.length){ showToast('Um mesmo dia está em dois horários'); return; }
-    Object.assign(r, { title:titulo, schedule:sch, goalId:d.get('goalId'), priority:d.get('priority') });
+    const nova = d.get('goalId'), trocou = !(nova === (r.goalId || '') || mesmaMeta(nova, r.goalId)), inc = Number(d.get('increment')) || 1, hj = hojeIso();
+    const refaz = status(hj, r.id) === 'done' && (trocou || inc !== quantoVale(r));
+    Object.assign(r, { title:titulo, schedule:sch, goalId:nova, increment:inc, priority:d.get('priority') });
+    if(refaz){ setStatus(hj, r.id, ''); setStatus(hj, r.id, 'done'); }
     save(); fecharFolha(); showToast('Rotina salva');
+    const L = trocou && nova ? vezesSemMeta(r) : [];
+    if(!L.length) return;
+    const g = state.goals.find(x => x.id === nova);
+    if(!await showConfirm(`Você já fez <b>${esc(r.title)}</b> ${plural(L.length, 'vez', 'vezes')} antes de ligar a esta meta. Somar também em <b>${esc(g.name)}</b>?`, { label:'Somar', cancelar:'Só daqui para a frente' })) return;
+    L.forEach(ds => setEntry(ds, 'c-' + r.id, carimbo(ds, r.id)));
+    save(); showToast(`${plural(L.length, 'vez somada', 'vezes somadas')} na meta`);
   },
   editaMeta(d){
     const g = state.goals.find(x => x.id === metaAberta);
     if(!(Number(d.get('target')) > 0)){ showToast('Digite aonde quer chegar'); return; }
-    g.category = d.get('category').trim() || null;
     editaMeta = false;
-    const p = Object.fromEntries(['name','target','unit','baseline','entryMode','startValue','deadline'].map(k => [k, d.get(k)]));
+    const p = Object.fromEntries(['name','category','target','unit','baseline','entryMode','startValue','deadline'].map(k => [k, d.get(k)]));
     if(p.startValue === '') p.startValue = NaN;
     editGoal(g.id, p);
   },
@@ -2933,30 +3017,42 @@ document.addEventListener('submit', e => { e.preventDefault(); const f = e.targe
 /* ============================================================
    AÇÕES
    ============================================================ */
+/* Muda o item aberto na folha, com a folha voando quando ele está em Hoje. */
+function mudarStatus(novo, q){
+  const { sid, ds } = itemAberto;
+  fecharFolha();
+  if(ds === diaSel() && telaAtual === 'today'){ definirStatus(sid, novo, document.querySelector(`#todayList [data-sid="${CSS.escape(sid)}"] .ck`), q); return; }
+  setStatus(ds, sid, novo === 'pending' ? '' : novo, q);
+  avisarMeta(ds, sid); save();
+}
 const acoes = {
-  ir: b => show(b.dataset.tela), fechar: () => fecharFolha(), criar: b => abrirCriar(b.dataset.tipo), tipo: b => escolherTipo(b.dataset.tipo),
+  ir: b => show(b.dataset.tela), fechar: () => fecharFolha(), criar: b => abrirCriar(b.dataset.tipo, b.dataset.meta), tipo: b => escolherTipo(b.dataset.tipo),
   tema(){ localStorage.setItem('rt:tema', raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro'); pintarHora(); },
   definirTema(b){ localStorage.setItem('rt:tema', b.dataset.t); pintarHora(); refreshSettings(); },
   dia: b => { if(b.dataset.d !== diaSel()) irParaDia(b.dataset.d); }, diaHoje: () => irParaDia(hojeIso()), semana: b => irParaDia(maisDias(diaSel(), 7 * b.dataset.n), +b.dataset.n),
   escolherDia(){ const i = $('todayDate'); try{ i.showPicker(); }catch{ i.focus(); i.click(); } },
   marcar(b){ const s = b.dataset.k, i = itensDe(diaSel()).find(x => x.sid === s); if(i) definirStatus(s, i.st === 'done' ? 'pending' : 'done', b); },
   item: b => abrirItem(b.dataset.k, diaSel()), avulso: b => abrirItem(b.dataset.k, b.dataset.d),
-  status(b){ const { sid, ds } = itemAberto; fecharFolha(); if(ds === diaSel() && telaAtual === 'today') definirStatus(sid, b.dataset.s, document.querySelector(`#todayList [data-sid="${CSS.escape(sid)}"] .ck`)); else { setStatus(ds, sid, b.dataset.s === 'pending' ? '' : b.dataset.s); save(); } },
+  status: b => mudarStatus(b.dataset.s),
   apagarAvulso(){
     const { sid, ds } = itemAberto; fecharFolha();
-    comDesfazer(sid.startsWith('ev:') ? 'Evento apagado' : 'Atividade apagada', () => { state.events = state.events.filter(e => 'ev:' + e.id !== sid); state.specificDateTasks = state.specificDateTasks.filter(t => 'task:' + t.id !== sid); setStatus(ds, sid, ''); });
+    const ev = sid.startsWith('ev:'), r = itemPorSid(sid), s = entry(ds, 's-' + sid), c = entry(ds, 'c-' + sid), k = contouPara(ds, sid);
+    comDesfazer((ev ? 'Evento apagado' : 'Atividade apagada') + (k ? `, −${numBR(k.q)} ${uni(k.q, k.meta.unit)} na meta` : ''),
+      () => { if(ev) state.events = state.events.filter(e => e !== r); else state.specificDateTasks = state.specificDateTasks.filter(x => x !== r); setStatus(ds, sid, ''); },
+      () => { (ev ? state.events : state.specificDateTasks).push(r); setEntry(ds, 's-' + sid, s); setEntry(ds, 'c-' + sid, c); });
   },
   rotina: b => editarRotina(b.dataset.id), maisSlot: () => { $('slots').insertAdjacentHTML('beforeend', slotHTML({ days:[] })); },
   async apagarRotina(b){ await deleteRec(b.dataset.id); if(!state.recurring.some(r => r.id === b.dataset.id)) fecharFolha(); },
   periodo(b){ periodo = b.dataset.p; desenhar(); animar('agendaCorpo', 1); },
   passo(b){ const n = +b.dataset.n; if(periodo === 'week') weekRef = dataDe(maisDias(iso(weekRef), 7 * n)); else { const d = new Date(curY, curM + n, 1); curM = d.getMonth(); curY = d.getFullYear(); } desenhar(); animar('agendaCorpo', n); },
-  diaMes(b){ diaMes = b.dataset.d; const d = dataDe(diaMes); curM = d.getMonth(); curY = d.getFullYear(); desenhar(); }, abrirDia(b){ $('todayDate').value = b.dataset.d; show('today'); },
+  diaMes(b){ diaMes = b.dataset.d; const d = dataDe(diaMes); curM = d.getMonth(); curY = d.getFullYear(); desenhar(); $('agendaCorpo').lastElementChild.scrollIntoView({ block:'nearest', behavior:parado() ? 'auto' : 'smooth' }); }, abrirDia(b){ $('todayDate').value = b.dataset.d; show('today'); },
   filtro(b){ currentFilter = b.dataset.f; $('metasCorpo').querySelectorAll('details').forEach(d => d.remove()); desenhar(); }, vencidas(){ currentFilter = 'overdue'; show('report'); },
   meta(b){ abrirFolha('', ''); metaAberta = b.dataset.id; editaMeta = false; desenharMetaAberta(); },
   editarMeta(){ editaMeta = !editaMeta; desenharMetaAberta(); }, maisUm(b){ vibra(8); logManualProgress(b.dataset.id, 1, hojeIso()); },
   situacao(b){ b.dataset.o === 'failed' ? showReasonModal(b.dataset.id, state.goals.find(g => g.id === b.dataset.id).failReason || '') : setGoalOutcome(b.dataset.id, b.dataset.o); },
   motivo: b => showReasonModal(b.dataset.id, state.goals.find(g => g.id === b.dataset.id).failReason || ''), estender: b => extendDeadline(b.dataset.id, 1), apagarMeta: b => deleteGoal(b.dataset.id),
-  tirarLanc: b => comDesfazer('Lançamento removido', () => setEntry(b.dataset.d, b.dataset.k, '')),
+  /* Tirar a contagem de um item não o desmarca: ele continua feito no dia. */
+  tirarLanc(b){ const { d, k } = b.dataset, v = entry(d, k); comDesfazer('Não soma mais na meta', () => setEntry(d, k, k.startsWith('c-') ? { g:{} } : ''), () => setEntry(d, k, v)); },
   email: () => abrirFolha('E-mail de recuperação', `<form data-form="email" style="display:grid;gap:16px"><p class="nota">Serve para redefinir a senha neste aparelho. Nada é enviado para ele.</p><label class="campo">E-mail<input name="email" type="email" autocomplete="email" value="${esc($('setEmail').value)}"></label><button class="bt forte">Salvar e-mail</button></form>`),
   sync(){ initSupaSetupPanel(); $('syncNowBtn').hidden = !(hasSupabase() && currentUser()); mostrarFolha($('folhaSync')); },
   naoInstalar(b){ localStorage.setItem('rt:naoInstalar', '1'); b.parentNode.style.display = 'none'; }
