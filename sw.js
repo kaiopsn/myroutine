@@ -2,7 +2,7 @@
    HTML: rede primeiro, cache se não houver internet. Resto: cache primeiro.
    Caminhos relativos, para funcionar em subpasta no GitHub Pages. */
 const PREFIXO = 'minha-rotina-';
-const CACHE = PREFIXO + 'v14';
+const CACHE = PREFIXO + 'v15';
 const PRECACHE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
   './icon-maskable-512.png', './apple-touch-icon.png', './fonts/inter.woff2', './fonts/fraunces.woff2', './fonts/fraunces-italic.woff2'];
 

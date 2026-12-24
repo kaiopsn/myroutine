@@ -695,6 +695,8 @@ try{
         <div class="cartao"><div class="linhas">
           <button id="installBtn" onclick="triggerInstall()" hidden><svg class="ic"><use href="#i-baixa"/></svg><div class="m"><b>Instalar o app</b></div></button>
           <button id="seed"><svg class="ic"><use href="#i-caixa"/></svg><div class="m"><b>Usar dados de exemplo</b><small>Substitui o conteúdo atual da conta</small></div></button>
+          <button data-a="voltarAntes" id="setAntes" hidden><svg class="ic"><use href="#i-volta"/></svg><div class="m"><b>Recuperar o que foi apagado</b><small id="setAntesTxt"></small></div></button>
+          <button data-a="zerar" class="verm"><svg class="ic"><use href="#i-lixo"/></svg><div class="m"><b>Começar do zero</b><small>Apaga metas, rotinas e histórico. A conta continua</small></div></button>
           <button id="setDeleteAccBtn" class="verm"><svg class="ic"><use href="#i-lixo"/></svg><div class="m"><b>Apagar conta deste aparelho</b></div></button>
         </div></div>
       </div>
@@ -1166,6 +1168,7 @@ async function deleteAccountFromLogin(){
 
   saveUsers(listUsers().filter(u => u.name !== name));
   localStorage.removeItem(stateKey(name));
+  localStorage.removeItem('rt:antes:' + name);
   if(currentUser() === name){
     localStorage.removeItem(SESSION_KEY);
     localStorage.removeItem(CURRENT_KEY);
@@ -3026,6 +3029,7 @@ function mudarStatus(novo, q){
   avisarMeta(ds, sid); save();
 }
 const acoes = {
+  zerar: abrirZerar, zerarJa, voltarAntes, baixarCopia: () => exportBackup(),
   ir: b => show(b.dataset.tela), fechar: () => fecharFolha(), criar: b => abrirCriar(b.dataset.tipo, b.dataset.meta), tipo: b => escolherTipo(b.dataset.tipo),
   tema(){ localStorage.setItem('rt:tema', raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro'); pintarHora(); },
   definirTema(b){ localStorage.setItem('rt:tema', b.dataset.t); pintarHora(); refreshSettings(); },
@@ -3148,6 +3152,45 @@ $('seed').onclick = async () => {
   save(); show('today'); showToast('Dados de exemplo prontos');
 };
 
+/* ---------- Começar do zero ----------
+   Os dados apagados ficam 30 dias guardados neste aparelho, para dar para voltar atrás. */
+const chaveAntes = u => 'rt:antes:' + u;
+function lerAntes(){
+  try{
+    const a = JSON.parse(localStorage.getItem(chaveAntes(currentUser())));
+    if(a && Date.now() - new Date(a.em) < 30 * 864e5) return a;
+  }catch{}
+  localStorage.removeItem(chaveAntes(currentUser()));
+  return null;
+}
+const diasMarcados = () => Object.values(state.entries).filter(d => Object.keys(d).length).length;
+function abrirZerar(){
+  const L = [[state.goals.length, 'meta', 'metas'], [state.recurring.length, 'rotina', 'rotinas'], [state.events.length, 'evento', 'eventos'], [state.specificDateTasks.length, 'atividade', 'atividades'], [diasMarcados(), 'dia de histórico', 'dias de histórico']].filter(x => x[0]);
+  if(!L.length){ showToast('O app já está vazio'); return; }
+  abrirFolha('Começar do zero', `<p>Isto apaga desta conta <b>${L.map(x => plural(...x)).join(', ').replace(/, ([^,]*)$/, ' e $1')}</b>.</p>
+    <p class="nota">Sua conta, senha e tema continuam. Durante 30 dias dá para recuperar tudo em Ajustes, só neste aparelho.${hasSupabase() ? ' Como a sincronização está ligada, os dados também somem da nuvem e dos outros aparelhos.' : ''}</p>
+    <button class="bt" data-a="baixarCopia">${ic('baixa')}Baixar cópia antes</button>
+    <button class="bt perigo" data-a="zerarJa">${ic('lixo')}Apagar tudo e começar do zero</button>`);
+}
+async function zerarJa(){
+  if(!await showConfirm('Apagar todas as metas, rotinas, eventos e o histórico desta conta?', { label:'Apagar tudo', danger:true })) return;
+  try{ localStorage.setItem(chaveAntes(currentUser()), JSON.stringify({ em:new Date().toISOString(), state })); }
+  catch{ showToast('Sem espaço para guardar os dados antigos. Baixe uma cópia e libere espaço', 5000); return; }
+  fecharFolha();
+  state = defaultState(); currentFilter = 'all';
+  $('todayDate').value = hojeIso();
+  save(); show('today');
+  showToast('Tudo limpo. Bom recomeço');
+}
+async function voltarAntes(){
+  const a = lerAntes();
+  if(!a){ refreshSettings(); return; }
+  if(!await showConfirm('Trazer de volta os dados apagados? Eles <b>substituem</b> o que você criou depois.', { label:'Recuperar' })) return;
+  localStorage.removeItem(chaveAntes(currentUser()));
+  state = a.state; loadStateForCurrent_postProcess();
+  save(); show('today'); showToast('Dados recuperados');
+}
+
 /* ── Configurações (aba) ── */
 function refreshSettings(){
   const nome = currentUser();
@@ -3161,6 +3204,9 @@ function refreshSettings(){
   const dias = last ? Math.floor((Date.now() - new Date(last)) / 864e5) : null;
   $('setBackupStatus').textContent = dias == null ? 'Os dados só existem neste aparelho. Baixe uma cópia de vez em quando.'
     : dias === 0 ? 'Última cópia: hoje.' : `Última cópia: há ${plural(dias, 'dia', 'dias')}.${dias >= 7 ? ' Vale baixar outra.' : ''}`;
+  const antes = lerAntes();
+  $('setAntes').hidden = !antes;
+  if(antes) $('setAntesTxt').textContent = `Apagado em ${dataCurta(iso(new Date(antes.em)))}. Disponível até ${dataCurta(maisDias(iso(new Date(antes.em)), 30))}`;
   const pref = localStorage.getItem('rt:tema') || 'claro';
   document.querySelectorAll('[data-a=definirTema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === pref));
   $('setAbertura').checked = localStorage.getItem('rt:abertura') !== '0';
@@ -3196,6 +3242,7 @@ async function deleteCurrentAccount(){
   if(!ok) return;
   saveUsers(listUsers().filter(u => u.name !== name));
   localStorage.removeItem(stateKey(name));
+  localStorage.removeItem('rt:antes:' + name);
   localStorage.removeItem(SESSION_KEY);
   localStorage.removeItem(CURRENT_KEY);
   state = defaultState();
