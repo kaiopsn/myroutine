@@ -31,7 +31,7 @@
   --texto:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
 
   --fundo:#F6E4DB; --papel:#FFFAF7; --papel-2:#FAEDE6; --campo:#F9EBE4;
-  --tinta:#43262A; --tinta-2:#7B5356; --linha:rgba(67,38,42,.11);
+  --tinta:#43262A; --tinta-2:#7B5356; --linha:rgba(67,38,42,.11); --borda:#A98583;
   --rosa:#A04650; --sobre-rosa:#FFF8F5; --rosa-claro:#F1D3C9;
   --folha:#5F9366; --folha-tinta:#3F6B47; --folha-clara:#DCE9D8;
   --mel:#D79A3E; --mel-tinta:#8A5A10; --mel-claro:#F8E6C8;
@@ -51,7 +51,7 @@
 :root[data-tema=escuro]{
   color-scheme:dark;
   --fundo:#22151A; --papel:#322026; --papel-2:#3D2930; --campo:#432E35;
-  --tinta:#FBEBE4; --tinta-2:#CFAFA9; --linha:rgba(251,235,228,.11);
+  --tinta:#FBEBE4; --tinta-2:#CFAFA9; --linha:rgba(251,235,228,.11); --borda:#8F6F72;
   --rosa:#EDA99D; --sobre-rosa:#3B1B20; --rosa-claro:#54343A;
   --folha:#8FC497; --folha-tinta:#A9D8AF; --folha-clara:#33453A;
   --mel:#F0BF70; --mel-tinta:#F3CB89; --mel-claro:#4C3A2A;
@@ -96,11 +96,11 @@ a{color:var(--rosa)}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .grade>.dois{grid-column:1/-1}
 .campo{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:var(--tinta-2);min-width:0}
-.campo input,.campo select,.campo textarea{width:100%;min-width:0;min-height:48px;padding:11px 14px;border-radius:var(--r-p);border:1.5px solid transparent;background:var(--campo);color:var(--tinta);font-size:1rem;font-weight:450;transition:border-color .15s,background .15s;appearance:none;-webkit-appearance:none}
+.campo input,.campo select,.campo textarea{width:100%;min-width:0;min-height:48px;padding:11px 14px;border-radius:var(--r-p);border:1px solid var(--borda);background:var(--campo);color:var(--tinta);font-size:1rem;font-weight:450;transition:border-color .15s,background .15s;appearance:none;-webkit-appearance:none}
 .campo select{padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--tinta-2) 50%),linear-gradient(-45deg,transparent 50%,var(--tinta-2) 50%);background-size:6px 6px;background-position:calc(100% - 20px) 52%,calc(100% - 14px) 52%;background-repeat:no-repeat;text-overflow:ellipsis}
 .campo textarea{resize:vertical;min-height:92px}
 .campo input:focus,.campo select:focus,.campo textarea:focus{outline:0;border-color:var(--rosa);background-color:var(--papel)}
-.campo ::placeholder{color:var(--tinta-2);opacity:.75}
+.campo ::placeholder{color:var(--tinta-2);opacity:1;font-weight:400}
 option{background:var(--papel);color:var(--tinta)}
 details.mais>summary{list-style:none;cursor:pointer;color:var(--rosa);font-weight:600;font-size:.9rem;min-height:44px;display:flex;align-items:center;gap:6px}
 details.mais>summary::-webkit-details-marker{display:none}
@@ -122,15 +122,15 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .filtros::-webkit-scrollbar{display:none}
 .filtros button{flex:none;min-height:44px;padding:0 15px;border-radius:var(--pilula);background:var(--papel);color:var(--tinta-2);font-size:.86rem;font-weight:600;transition:background .15s,color .15s}
 .filtros button[aria-pressed=true]{background:var(--rosa);color:var(--sobre-rosa)}
-.filtros small{font-size:.78rem;opacity:.8;margin-left:4px;font-variant-numeric:tabular-nums}
+.filtros small{font-size:.78rem;margin-left:4px;font-variant-numeric:tabular-nums}
 
 /* ---- estrutura ---- */
-#appScreen{max-width:620px;margin:0 auto;padding-bottom:calc(var(--nav) + 44px + env(safe-area-inset-bottom,0px))}
+#appScreen{overflow-x:clip;max-width:620px;margin:0 auto;padding-bottom:calc(var(--nav) + 44px + env(safe-area-inset-bottom,0px))}
 .tela{display:none}
 .tela.ativa{display:block}
 .miolo{padding:18px 18px 0;display:grid;gap:18px;align-content:start}
 .miolo>*{min-width:0}
-.cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 0}
+.cab{display:flex;min-height:calc(env(safe-area-inset-top,0px) + 62px);align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px 0}
 .cab .bt-ic{margin-right:-8px}
 .cartao{background:var(--papel);border-radius:var(--r);box-shadow:var(--sombra)}
 .sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:.98rem;font-weight:650;margin:0 2px -8px}
@@ -140,7 +140,7 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .cena{--ceu:linear-gradient(180deg,#F8DCCD,#F0C3B3 70%,#E8B0A0);--c-tinta:#43262A;--nuvem:#FFF3EC;--parede:#D99C8C;
   --base:0px;position:relative;isolation:isolate;overflow:hidden;min-height:calc(254px + var(--base) + env(safe-area-inset-top,0px));border-radius:0 0 34px 34px;color:var(--c-tinta);background:var(--ceu)}
 .cena[data-hora=manha]{--ceu:linear-gradient(180deg,#F9D9BE,#F5BFA9 62%,#EBA896)}
-.cena[data-hora=tarde]{--c-tinta:#FFF6F0;--nuvem:#F6B79C;--parede:#8D4650;--ceu:linear-gradient(180deg,#94454F,#CB7066 52%,#F2B48A)}
+.cena[data-hora=tarde]{--c-tinta:#FFF6F0;--nuvem:#F6B79C;--parede:#8D4650;--ceu:linear-gradient(180deg,#7E3843,#A34E4D 62%,#E9A57F)}
 .cena[data-hora=noite]{--c-tinta:#FFF0E9;--nuvem:#7D4A55;--parede:#5A303B;--ceu:linear-gradient(180deg,#371D27,#5E3340 58%,#93535A)}
 .cena-t{position:relative;z-index:2;margin-left:20px;padding:calc(env(safe-area-inset-top,0px) + 24px) 0 calc(var(--base) + 66px);width:calc(100% - 178px);max-width:420px;overflow-wrap:anywhere}
 .cena-t .data{font-size:.82rem;font-weight:600;opacity:.92}
@@ -154,7 +154,6 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 [data-hora=noite] .estrelas,[data-hora=noite] .lua,[data-hora=noite] .lampada-luz{opacity:1}
 [data-hora=tarde] .lampada-luz{opacity:.75}
 [data-hora=noite] .sol{opacity:0}
-#cenaHoje{--base:40px}
 .so-tela-larga{display:none}
 .parapeito{position:absolute;left:0;right:0;bottom:0;height:calc(20px + var(--base));background:var(--parede)}
 .parapeito::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:rgba(255,255,255,.28)}
@@ -173,7 +172,7 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .selo .ic{width:15px;height:15px}
 
 /* ---- faixa da semana ---- */
-.faixa{padding:10px 8px 12px;margin-top:-34px;position:relative;z-index:4}
+.faixa{padding:10px 8px 12px;position:relative}
 .faixa-c{display:flex;align-items:center;justify-content:space-between;padding:0 2px 2px 10px}
 .faixa-c b{font-size:.92rem;font-weight:650}
 .faixa-c div{display:flex;align-items:center}
@@ -218,7 +217,7 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .ck{width:58px;height:64px;display:grid;place-items:center;flex:none}
 .ck svg{width:28px;height:28px;overflow:visible;transition:transform .5s var(--mola)}
 .ck:active svg{transform:scale(.8);transition-duration:.09s}
-.ck circle{fill:transparent;stroke:var(--cat,var(--rosa));stroke-width:2;transition:fill .2s,stroke .2s}
+.ck circle{fill:transparent;stroke:color-mix(in srgb,var(--cat,var(--rosa)) 50%,var(--rosa));stroke-width:2;transition:fill .2s,stroke .2s}
 .ck path{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 :root[data-tema=escuro] .ck path{stroke:#22151A}
 .done .ck circle{fill:var(--folha);stroke:var(--folha)}
@@ -254,7 +253,7 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .sem-d.hoje .sem-n,.sem-d.hoje .sem-n b{color:var(--rosa)}
 .sem-l{display:grid;gap:7px;align-content:center;min-width:0}
 .sem-l p{display:flex;gap:9px;font-size:.92rem;line-height:1.35;align-items:baseline}
-.sem-l time{flex:none;width:42px;font-size:.82rem;font-weight:600;color:var(--tinta-2);font-variant-numeric:tabular-nums}
+.sem-l time{flex:none;min-width:42px;font-size:.82rem;font-weight:600;color:var(--tinta-2);font-variant-numeric:tabular-nums}
 .sem-l span{min-width:0;overflow-wrap:anywhere}
 .sem-l b{display:block;font-size:.92rem;font-weight:600}
 .sem-l small{display:block;font-size:.83rem;color:var(--tinta-2);margin-top:2px}
@@ -264,10 +263,10 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .mes-g>small{text-align:center;font-size:.75rem;font-weight:600;color:var(--tinta-2);padding:4px 0 6px}
 .mes-d{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:50px;border-radius:14px;font-size:.93rem;font-weight:550;font-variant-numeric:tabular-nums;transition:transform .45s var(--mola),background .2s}
 .mes-d:active{transform:scale(.9)}
-.mes-d.fora{opacity:.35}
+.mes-d.fora{background:none;color:var(--tinta-2);font-weight:400;font-style:italic}
 .mes-d.n1{background:color-mix(in srgb,var(--folha) 16%,transparent)}
 .mes-d.n2{background:color-mix(in srgb,var(--folha) 32%,transparent)}
-.mes-d.n3{background:color-mix(in srgb,var(--folha) 52%,transparent)}
+.mes-d.n3{background:color-mix(in srgb,var(--folha) 45%,transparent)}
 .mes-d.hoje{color:var(--rosa);font-weight:750}
 .mes-d[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--rosa)}
 .mes-d span{display:flex;gap:3px;height:5px}
@@ -303,7 +302,7 @@ details[open].mais>summary .ic{transform:rotate(90deg)}
 .meta-c{flex:1;min-width:0;display:flex;align-items:center;gap:14px;text-align:left;padding:14px 8px 14px 14px;border-radius:var(--r)}
 .meta .m{flex:1;min-width:0}
 .meta .m b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
-.meta .m small{display:block;font-size:.84rem;color:var(--tinta-2);margin-top:3px;font-variant-numeric:tabular-nums}
+.meta .m small{display:block;overflow-wrap:anywhere;font-size:.84rem;color:var(--tinta-2);margin-top:3px;font-variant-numeric:tabular-nums}
 .meta.fim .m b{color:var(--tinta-2);font-weight:500}
 .meta .bt{margin-right:14px;min-width:50px;padding:0 13px}
 .etq{font-weight:650;white-space:nowrap}
@@ -331,7 +330,7 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 
 /* ---- navegação ---- */
 .nav{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:max(12px,env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 24px));height:var(--nav);display:grid;grid-template-columns:1fr 1fr 66px 1fr 1fr;align-items:center;padding:0 6px;border-radius:26px;background:var(--vidro);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 0 0 1px var(--linha),0 12px 34px rgba(67,30,32,.2)}
-.nav .aba{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;border-radius:18px;font-size:.74rem;font-weight:600;color:var(--tinta-2);transition:color .2s,transform .45s var(--mola)}
+.nav .aba{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px;border-radius:18px;font-size:min(.74rem,3.6vw);font-weight:600;color:var(--tinta-2);transition:color .2s,transform .45s var(--mola)}
 .nav .aba:active{transform:scale(.92);transition-duration:.09s}
 .nav .aba.ativa{color:var(--rosa)}
 .nav .aba .ic{width:24px;height:24px;transition:transform .5s var(--mola)}
@@ -350,18 +349,18 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 .folha-c{flex:none;display:flex;align-items:center;gap:10px;padding:22px 12px 8px 22px;position:relative;touch-action:none;cursor:grab}
 .folha-c::before{content:'';position:absolute;top:9px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:4px;background:var(--linha)}
 .folha-c h2{flex:1;font-size:1.36rem;overflow-wrap:anywhere;min-width:0}
-.folha-x{overflow-y:auto;overscroll-behavior:contain;padding:8px 22px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:18px;align-content:start}
+.folha-x{overflow-y:auto;overscroll-behavior:contain;padding:8px 22px calc(24px + env(safe-area-inset-bottom,0px));display:grid;gap:18px;align-content:start;scroll-padding-bottom:92px}
 .folha-x>*{min-width:0}
 .folha-x form:not(.reg)>.bt.forte{position:sticky;bottom:12px;z-index:3;box-shadow:0 0 0 8px var(--papel),0 14px 0 8px var(--papel),0 30px 0 8px var(--papel),0 46px 0 8px var(--papel)}
 .folha-x form>.bt.perigo{position:relative;z-index:4}
-.folha-x form>.par{position:sticky;bottom:0;z-index:3;background:var(--papel);padding:8px 0 12px}
+.folha-x form>.par{position:sticky;bottom:0;z-index:3;background:var(--papel);padding:8px 0 12px;box-shadow:0 26px 0 var(--papel)}
 .escolhas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .escolhas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:74px;border-radius:17px;background:var(--papel-2);font-size:.82rem;font-weight:600;color:var(--tinta-2);transition:transform .45s var(--mola),background .2s,color .2s}
 .escolhas button:active{transform:scale(.93);transition-duration:.09s}
 .escolhas button[aria-pressed=true]{background:var(--rosa);color:var(--sobre-rosa)}
 .escolhas button[aria-pressed=true].e-done{background:var(--folha-clara);color:var(--folha-tinta)}
-.reg{display:flex;gap:9px;align-items:end}
-.reg .campo{flex:1}
+.reg{display:flex;flex-wrap:wrap;gap:9px;align-items:end}
+.reg .campo{flex:1 1 7rem}
 .soma{display:grid;gap:10px}
 .soma .sec{margin:4px 0 0}
 .reg .bt{min-height:48px}
@@ -380,7 +379,8 @@ details.mes-m[open]>summary .ic{transform:rotate(90deg)}
 .cj .par .bt{padding:0 10px}
 
 /* ---- aviso rápido ---- */
-.toast{position:fixed;z-index:95;left:50%;bottom:calc(var(--nav) + 30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px) scale(.96);display:flex;align-items:center;gap:6px;max-width:calc(100% - 32px);width:max-content;padding:4px 18px;min-height:46px;border-radius:17px;background:#3A2025;color:#FDEFE8;font-size:.91rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .45s var(--mola);box-shadow:0 10px 30px rgba(40,15,20,.35)}
+.toast{position:fixed;z-index:95;left:50%;bottom:calc(var(--nav) + 30px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px) scale(.96);display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;max-width:calc(100% - 32px);width:max-content;padding:4px 18px;min-height:46px;border-radius:17px;background:#3A2025;color:#FDEFE8;font-size:.91rem;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .45s var(--mola);box-shadow:0 10px 30px rgba(40,15,20,.35)}
+.toast .extra{flex:1 0 100%;padding-top:9px;opacity:.9}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 body:has(.folha.on) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px)}
 .toast.acao{pointer-events:auto;padding-right:6px}
@@ -396,6 +396,7 @@ body:has(.folha.on) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 1
 /* ---- entrada ---- */
 .entrada{min-height:100dvh;max-width:460px;margin:0 auto}
 .entrada .cena{min-height:calc(300px + env(safe-area-inset-top,0px))}
+.entrada .cena-t{width:calc(100% - 215px)}
 .entrada .cena-t h1{font-size:2.3rem}
 .entrada-f{padding:26px 22px 40px;display:grid;gap:16px}
 .entrada-f>div{display:grid;gap:16px}
@@ -412,6 +413,19 @@ body:has(.folha.on) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 1
 .bv svg.pl{width:190px;height:236px;margin:0 auto;overflow:visible}
 .bv h1{font-size:2rem}
 .bv p{color:var(--tinta-2);font-size:1.02rem;text-wrap:pretty;margin-bottom:12px}
+
+@media(max-height:480px){.bv svg.pl{width:96px;height:118px}.bv>div{padding-top:14px;padding-bottom:14px;gap:9px}.bv p{margin-bottom:0}.bv h1{font-size:1.5rem}}
+
+/* convite para instalar: no fim da lista, sem cobrir nada */
+.duas>.tira{position:static;translate:none;width:auto;box-shadow:var(--sombra);flex-wrap:wrap}
+.duas>.tira>div{flex:1 0 100%}
+.duas>.tira>.bt{flex:1}
+#recSlots{display:grid;gap:16px}
+#recSlots:empty{display:none}
+.atalhos{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.campo:has(>.ver){position:relative}
+.campo:has(>.ver) input{padding-right:92px}
+.ver{position:absolute;right:4px;bottom:2px;min-height:44px;padding:0 12px;color:var(--rosa);font-weight:600;font-size:.86rem}
 
 /* ---- abertura ---- */
 #abertura{display:none;position:fixed;inset:0;z-index:200;background:#F0C3B3;cursor:pointer}
@@ -457,7 +471,7 @@ html.abrindo body{overflow:hidden}
 
 /* ---- telas baixas: a lista do dia aparece sem rolar ---- */
 @media(max-height:700px) and (max-width:999px){
-  #cenaHoje{--base:36px;min-height:calc(192px + var(--base) + env(safe-area-inset-top,0px))}
+  #cenaHoje{min-height:calc(188px + env(safe-area-inset-top,0px))}
   #cenaHoje .cena-s{width:254px;height:167px}
   #cenaHoje .parapeito{height:calc(15.6px + var(--base))}
   #cenaHoje .cena-t{width:calc(100% - 138px);padding:calc(env(safe-area-inset-top,0px) + 18px) 0 calc(var(--base) + 50px)}
@@ -466,6 +480,15 @@ html.abrindo body{overflow:hidden}
   .mes-d{height:44px}
   .agora{padding:12px 12px 12px 18px}
   .agora b{font-size:1.12rem}
+}
+/* letra grande ou tela estreita: os quatro botões viram duas linhas */
+@media(max-width:22rem){
+  .escolhas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .escolhas button{flex-direction:row;min-height:52px;padding:6px 8px}
+}
+@media(max-width:15rem){
+  .grade{grid-template-columns:minmax(0,1fr)}
+  .painel{flex-direction:column;align-items:flex-start}
 }
 /* celular deitado */
 @media(max-height:480px) and (max-width:999px){
@@ -494,7 +517,7 @@ html.abrindo body{overflow:hidden}
   .nav-marca img{width:34px;height:34px;border-radius:10px}
   .nav-mais{order:-1;width:100%;height:50px;border-radius:16px;margin-bottom:12px}
   .nav-mais:active{transform:scale(.97)}
-  .faixa{margin:-34px 34px 0;padding:12px 18px 16px}
+  .faixa{padding:12px 18px 16px}
   .miolo{padding:22px 0 0;gap:22px}
   .cab{padding:34px 0 0}
   .duas{grid-template-columns:minmax(0,1fr) 350px;column-gap:26px}
@@ -502,6 +525,7 @@ html.abrindo body{overflow:hidden}
   .duas>.lateral{grid-column:2;grid-row:1/span 20}
   .duas>.faixa{grid-column:1/-1}
   .duas>.lateral{grid-row:2/span 20}
+  .duas:has(>.lateral[hidden]){grid-template-columns:minmax(0,1fr)}
   .filtros{margin:0;padding:2px 0}
   .metas,.rots{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sem{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -582,7 +606,7 @@ try{
   </div>
   <div class="entrada-f">
     <div id="loginPanel">
-      <label class="campo">Usuário<input id="loginUser" autocomplete="username" autocapitalize="none"></label>
+      <label class="campo">Usuário ou e-mail<input id="loginUser" autocomplete="username" autocapitalize="none"></label>
       <label class="campo">Senha<input id="loginPass" type="password" autocomplete="current-password"></label>
       <div id="loginError" class="erro" role="alert" style="display:none"></div>
       <button id="loginBtn" class="bt forte largo">Entrar</button>
@@ -590,6 +614,7 @@ try{
     </div>
     <div id="signupPanel" style="display:none">
       <label class="campo">Escolha um nome de usuário<input id="signupUser" autocomplete="username" autocapitalize="none"></label>
+      <p class="nota" id="signupNome" role="status" hidden></p>
       <label class="campo">E-mail, para recuperar a senha<input id="signupEmail" type="email" autocomplete="email"></label>
       <label class="campo">Senha, com 8 caracteres ou mais<input id="signupPass" type="password" autocomplete="new-password"></label>
       <label class="campo">Repita a senha<input id="signupPass2" type="password" autocomplete="new-password"></label>
@@ -630,7 +655,7 @@ try{
           <button class="bt-ic" data-a="ir" data-tela="settings" aria-label="Ajustes"><svg class="ic"><use href="#i-ajustes"/></svg></button>
         </div>
       </div>
-      <div class="miolo duas" style="padding-top:0">
+      <div class="miolo duas">
         <div class="cartao faixa">
           <div class="faixa-c"><b id="faixaMes"></b><div>
             <button class="lk" data-a="diaHoje" id="faixaHoje" hidden>Hoje</button>
@@ -648,7 +673,7 @@ try{
     </section>
 
     <section class="tela" id="view-agenda" aria-label="Agenda">
-      <div class="cab"><h2>Agenda</h2></div>
+      <div class="cab"><h2>Agenda</h2><button class="bt p" data-a="agendaHoje" id="agendaHoje" hidden>Hoje</button></div>
       <div class="miolo">
         <div class="seg" role="group" aria-label="Período"><button data-a="periodo" data-p="week">Semana</button><button data-a="periodo" data-p="month">Mês</button></div>
         <div class="passo"><button class="bt-ic" data-a="passo" data-n="-1" aria-label="Anterior"><svg class="ic"><use href="#i-esq"/></svg></button><b id="agendaTitulo" aria-live="polite"></b><button class="bt-ic" data-a="passo" data-n="1" aria-label="Próximo"><svg class="ic"><use href="#i-dir"/></svg></button></div>
@@ -726,7 +751,7 @@ try{
     <button data-a="tipo" data-tipo="goal"><svg class="ic"><use href="#i-meta"/></svg>Meta</button>
   </div>
   <form data-form="task" class="grade">
-    <label class="campo dois">O que fazer<input id="taskTitle" placeholder="Fazer compras" enterkeyhint="done"></label>
+    <label class="campo dois">O que fazer<input id="taskTitle" placeholder="Ex.: fazer compras" enterkeyhint="done"></label>
     <label class="campo">Dia<input id="taskDate" type="date"></label>
     <label class="campo">Horário<input id="taskTime" type="time"></label>
     <details class="mais dois"><summary><svg class="ic"><use href="#i-dir"/></svg>Mais opções</summary><div class="grade">
@@ -736,16 +761,18 @@ try{
     <button class="bt forte dois" id="addTask">Adicionar atividade</button>
   </form>
   <form data-form="rec" class="grade" hidden>
-    <label class="campo dois">Nome da rotina<input id="recTitle" placeholder="Treino de muay thai" enterkeyhint="done"></label>
-    <div class="campo dois">Repete em<div class="dias" id="recDias"></div></div>
+    <label class="campo dois">Nome da rotina<input id="recTitle" placeholder="Ex.: treino de muay thai" enterkeyhint="done"></label>
+    <div class="campo dois">Repete em<div class="dias" id="recDias"></div><div class="atalhos"><button type="button" class="bt p" data-a="diasRec" data-d="1,2,3,4,5">Dias úteis</button><button type="button" class="bt p" data-a="diasRec" data-d="0,1,2,3,4,5,6">Todos os dias</button></div></div>
     <label class="campo">Começa às<input id="recStart" type="time"></label>
     <label class="campo">Termina às<input id="recEnd" type="time"></label>
+    <div id="recSlots" class="dois"></div>
+    <button type="button" class="lk dois" data-a="maisSlotRec" style="justify-self:start">Outro horário em outros dias</button>
     <div class="grade dois" id="recMeta"></div>
     <label class="campo dois">Prioridade<select id="recPriority"><option value="low">Baixa</option><option value="medium" selected>Média</option><option value="high">Alta</option></select></label>
     <button class="bt forte dois" id="addRec">Adicionar rotina</button>
   </form>
   <form data-form="event" class="grade" hidden>
-    <label class="campo dois">Nome do evento<input id="eventTitle" placeholder="Consulta médica" enterkeyhint="done"></label>
+    <label class="campo dois">Nome do evento<input id="eventTitle" placeholder="Ex.: consulta médica" enterkeyhint="done"></label>
     <label class="campo dois">Dia<input id="eventDate" type="date"></label>
     <label class="campo">Começa às<input id="eventTime" type="time"></label>
     <label class="campo">Termina às<input id="eventEndTime" type="time"></label>
@@ -755,14 +782,14 @@ try{
     <button class="bt forte dois" id="addEvent">Adicionar evento</button>
   </form>
   <form data-form="goal" class="grade" hidden>
-    <label class="campo dois">Nome da meta<input id="goalName" placeholder="Ler 400 páginas" enterkeyhint="next"></label>
+    <label class="campo dois">Nome da meta<input id="goalName" placeholder="Ex.: ler 400 páginas" enterkeyhint="next"></label>
     <label class="campo dois">Como medir<select id="goalEntryMode"><option value="sum">Somando: páginas, treinos, aulas</option><option value="snapshot">Pelo valor atual: peso, medidas</option></select></label>
-    <label class="campo dois" id="snapshotStartRow" style="display:none">Valor de hoje<input id="goalStartValue" type="number" step="any" inputmode="decimal" placeholder="88"></label>
-    <label class="campo">Quero chegar a<input id="goalTarget" type="number" step="any" inputmode="decimal" placeholder="400"></label>
-    <label class="campo">Unidade<input id="goalUnit" placeholder="páginas"></label>
+    <label class="campo dois" id="snapshotStartRow" style="display:none">Valor de hoje<input id="goalStartValue" type="number" step="any" inputmode="decimal" placeholder="Ex.: 88"></label>
+    <label class="campo">Quero chegar a<input id="goalTarget" type="number" step="any" inputmode="decimal" placeholder="Ex.: 400"></label>
+    <label class="campo">Unidade<input id="goalUnit" placeholder="Ex.: páginas"></label>
     <label class="campo dois">Prazo<input id="goalDeadline" type="date"></label>
     <details class="mais dois"><summary><svg class="ic"><use href="#i-dir"/></svg>Mais opções</summary><div class="grade">
-      <label class="campo dois">Categoria<input id="goalCategory" list="cats" placeholder="Saúde"><datalist id="cats"></datalist></label>
+      <label class="campo dois">Categoria<input id="goalCategory" list="cats" placeholder="Ex.: saúde"><datalist id="cats"></datalist></label>
       <label class="campo">Ou só o mês<select id="goalMonth"><option value="">Sem mês</option></select></label>
       <label class="campo">Ano<input id="goalYear" type="number" inputmode="numeric"></label></div></details>
     <input type="hidden" id="goalType" value="count">
@@ -773,7 +800,7 @@ try{
 <div class="folha" id="folhaSync" role="dialog" aria-modal="true" aria-labelledby="syncT"><div class="folha-c"><h2 id="syncT">Sincronizar aparelhos</h2><button class="bt-ic" data-a="fechar" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button></div>
 <div class="folha-x">
   <p class="nota">Usa um projeto gratuito seu no Supabase. Faça a mesma configuração em cada aparelho.</p>
-  <ol class="passos"><li>Em <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>, crie uma conta e um projeto.</li><li>Abra o <b>SQL Editor</b> e rode este código. Toque nele para copiar.</li></ol>
+  <ol class="passos"><li>Em <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a>, crie uma conta e um projeto.</li><li>Abra o <b>SQL Editor</b> e rode este código:</li></ol>
   <pre class="sql" id="setupSql" onclick="copySetupSql()">create table if not exists rt_users (
   username text primary key,
   salt text not null,
@@ -791,6 +818,7 @@ create policy "allow_all" on rt_users
   for all using (true) with check (true);
 create policy "allow_all" on rt_states
   for all using (true) with check (true);</pre>
+  <button class="bt p" style="justify-self:start" onclick="copySetupSql()"><svg class="ic"><use href="#i-copia"/></svg>Copiar código</button>
   <ol class="passos" start="3"><li>Em <b>Settings → API</b>, copie a <i>Project URL</i> e a <i>anon key</i> e cole aqui.</li></ol>
   <label class="campo">Project URL<input id="supaUrl" placeholder="https://xxxx.supabase.co" autocomplete="off"></label>
   <label class="campo">anon key<input id="supaKey" placeholder="eyJ…" autocomplete="off"></label>
@@ -808,6 +836,7 @@ create policy "allow_all" on rt_states
 </div></div>
 
 <div id="toast" class="toast" role="status"></div>
+<div id="fala" class="so-leitor" role="status"></div>
 <div id="updateBanner" class="tira" style="display:none"><div><b>Tem versão nova</b>Seus dados continuam aqui.</div><button class="bt p" onclick="this.parentNode.style.display='none'">Depois</button><button class="bt p forte" onclick="applyUpdate()">Atualizar</button></div>
 <div id="installBanner" class="tira" style="display:none"><div><b>Instalar o app?</b>Fica na tela inicial.</div><button class="bt p" data-a="naoInstalar">Agora não</button><button class="bt p forte" onclick="triggerInstall();this.parentNode.style.display='none'">Instalar</button></div>
 <input type="hidden" id="setEmail">
@@ -845,7 +874,7 @@ const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
 let today = new Date();
-let curM = today.getMonth(), curY = today.getFullYear(), weekRef = today;
+let curM = today.getMonth(), curY = today.getFullYear();
 
 function iso(d){
   return new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -895,18 +924,30 @@ function uuid(){
 }
 
 function showToast(msg, ms = 2400, desfazer){
-  const el = $('toast');
-  el.textContent = msg;
+  const el = $('toast'), agora = Date.now();
+  if(desfazer) ms = Math.max(ms, 8000);
+  if(!desfazer && showToast._ate > agora){
+    // Há um Desfazer à vista: o aviso novo entra junto, sem tomar o lugar dele
+    let x = el.querySelector('.extra');
+    if(!x){ x = document.createElement('span'); x.className = 'extra'; el.prepend(x); }
+    x.textContent = msg;
+    return;
+  }
+  const s = document.createElement('span');
+  s.textContent = msg;
+  el.replaceChildren(s);
   el.classList.toggle('acao', !!desfazer);
+  showToast._ate = desfazer ? agora + ms : 0;
+  const some = () => { showToast._ate = 0; el.classList.remove('show','acao'); };
   if(desfazer){
     const b = document.createElement('button');
     b.textContent = 'Desfazer';
-    b.onclick = () => { el.classList.remove('show','acao'); desfazer(); };
+    b.onclick = () => { clearTimeout(showToast._t); some(); desfazer(); };
     el.append(b);
   }
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show','acao'), ms);
+  showToast._t = setTimeout(some, ms);
 }
 
 /* ============================================================
@@ -982,7 +1023,13 @@ function newSalt(){
 function showLoginErr(panel, msg){
   const el = $(panel);
   if(!el) return;
-  if(msg){ el.textContent = msg; el.style.display = 'block'; }
+  const campos = [...el.parentNode.querySelectorAll('input')];
+  campos.forEach(i => i.removeAttribute('aria-invalid'));
+  if(msg){
+    el.textContent = msg; el.style.display = 'block';
+    const i = campos.find(x => !x.value) || campos.at(-1);
+    if(i){ i.setAttribute('aria-invalid', 'true'); i.focus(); }
+  }
   else { el.style.display = 'none'; el.textContent = ''; }
 }
 
@@ -1045,7 +1092,9 @@ async function signup(){
 
 async function login(){
   showLoginErr('loginError', '');
-  const name = normalizeUsername($('loginUser').value);
+  // Aceita também o e-mail cadastrado neste aparelho
+  const dig = $('loginUser').value.trim(), porEmail = dig.includes('@') && listUsers().find(u => (u.email || '').toLowerCase() === dig.toLowerCase());
+  const name = porEmail ? porEmail.name : normalizeUsername(dig);
   const password = $('loginPass').value;
 
   if(!name || !password) return showLoginErr('loginError', 'Preencha usuário e senha.');
@@ -1232,6 +1281,11 @@ async function changePassword(){
 }
 
 /* ----- UI dos painéis ----- */
+$('signupUser').addEventListener('input', () => {
+  const v = $('signupUser').value.trim(), n = normalizeUsername(v);
+  $('signupNome').hidden = !v || v === n;
+  $('signupNome').textContent = `Seu usuário vai ser ${n}`;
+});
 function showLoginPanel(which){
   for(const p of ['login','signup','reset','delete']){
     const el = $(p + 'Panel');
@@ -1572,17 +1626,31 @@ function itemPorSid(sid){
 }
 const quantoVale = it => Number(it.increment) > 0 ? Number(it.increment) : 1;
 
-/* A meta que recebe uma marcação feita em `ds`. Numa série mensal é a do mês
-   de `ds`, não importa a qual mês o item foi ligado. */
+/* A meta que recebe uma marcação feita em `ds`. Numa série é a do mês de `ds`,
+   não importa a qual mês o item foi ligado. Uma meta com prazo estendido cobre
+   do mês original ('inicio') até o prazo novo; enquanto ela não vence nem
+   completa, vem antes da seguinte. */
+const mesDaMeta = g => (Number(g.year) || '') + '-' + String(MONTHS.indexOf(g.month) + 1).padStart(2, '0');
+function cobreDia(g, ds){
+  if(!Number(g.year)) return MONTHS.indexOf(g.month) === Number(ds.slice(5, 7)) - 1;
+  const m = ds.slice(0, 7), fim = mesDaMeta(g);
+  return m <= fim && m >= (g.inicio && g.inicio < fim ? g.inicio : fim);
+}
 function metaNoDia(goalId, ds){
   const g = goalId && state.goals.find(x => x.id === goalId);
   if(!g || g.entryMode === 'snapshot') return null;
   const serie = seriesGoalsFor(g);
   if(serie.length < 2) return g;
-  const bate = x => MONTHS.indexOf(x.month) === Number(ds.slice(5,7)) - 1 && (!Number(x.year) || Number(x.year) === Number(ds.slice(0,4)));
-  if(bate(g)) return g;
-  const c = serie.filter(bate);
-  return c.find(x => x.outcome === 'pending') || c[0] || null;
+  const prazo = x => iso(goalDeadlineDate(x));
+  const c = serie.filter(x => cobreDia(x, ds)).sort((a, b) => prazo(a).localeCompare(prazo(b)));
+  const vivas = c.filter(x => x.outcome === 'pending' && prazo(x) >= ds);
+  return vivas.find(x => progressOf(x).percent < 100) || vivas.at(-1) || c.at(-1) || null;
+}
+/* "Aula · Janeiro" quando há mais de uma com o mesmo nome. */
+function nomeMeta(g){
+  const s = seriesGoalsFor(g);
+  if(s.length < 2) return g.name;
+  return g.name + ' · ' + (s.filter(x => mesDaMeta(x) === mesDaMeta(g)).length > 1 ? 'até ' + dataCurta(iso(goalDeadlineDate(g))) : g.month);
 }
 function carimbo(ds, sid){
   const it = itemPorSid(sid), g = it && metaNoDia(it.goalId, ds);
@@ -1601,7 +1669,7 @@ function mesmaMeta(a, b){
 /* Itens ligados à meta (ou à série dela). */
 function itensDaMeta(goal){
   const ids = new Set(seriesGoalsFor(goal).map(g => g.id));
-  return [...state.recurring.map(r => ({ sid:r.id, ref:r })), ...state.events.map(e => ({ sid:'ev:' + e.id, ref:e })), ...state.specificDateTasks.map(x => ({ sid:'task:' + x.id, ref:x }))].filter(x => ids.has(x.ref.goalId));
+  return [...rotinasAtivas().map(r => ({ sid:r.id, ref:r })), ...state.events.map(e => ({ sid:'ev:' + e.id, ref:e })), ...state.specificDateTasks.map(x => ({ sid:'task:' + x.id, ref:x }))].filter(x => ids.has(x.ref.goalId));
 }
 /* Dias em que a rotina foi feita sem contar para meta nenhuma e que cabem na meta atual. */
 function vezesSemMeta(r){
@@ -1610,7 +1678,7 @@ function vezesSemMeta(r){
     const c = entry(ds, 'c-' + r.id);
     if(!c || Object.keys(c.g).length || ds > iso(today)) continue;
     const g = metaNoDia(r.goalId, ds);
-    if(g && (!g.month || (MONTHS.indexOf(g.month) === Number(ds.slice(5,7)) - 1 && (!Number(g.year) || Number(g.year) === Number(ds.slice(0,4)))))) L.push(ds);
+    if(g && (!g.month || cobreDia(g, ds))) L.push(ds);
   }
   return L;
 }
@@ -1727,7 +1795,7 @@ function repeatSignature(g){
 function seriesGoalsFor(g){
   if(!g.month) return [g];
   const sig = repeatSignature(g), L = state.goals.filter(x => x.month && (x.entryMode || 'sum') === (g.entryMode || 'sum') && repeatSignature(x) === sig);
-  return new Set(L.map(x => x.month + x.year)).size > 1 ? L : [g];
+  return L.length > 1 ? L : [g];
 }
 
 /* Retorna o conjunto de IDs de metas a esconder no Planejamento:
@@ -1844,20 +1912,33 @@ function effectiveStatus(g){
 /* ============================================================
    CRUD básico
    ============================================================ */
-/* recurringFor — devolve OCORRÊNCIAS (não rotinas) num dado dia.
-   Cada ocorrência traz a rotina e o slot que casou com o dia da semana,
-   permitindo editar o horário daquele slot específico.  */
+/* ---------- Rotinas ao longo do tempo ----------
+   Uma rotina não muda o passado: 'desde' é o dia em que nasceu, 'antes' guarda
+   os horários antigos ([{ ate, schedule }], do mais velho ao mais novo) e 'fim'
+   é o último dia de uma rotina apagada, que segue existindo só no histórico. */
+const rotinasAtivas = () => state.recurring.filter(r => !r.fim);
+const somaDias = (ds, n) => { const d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+function horariosEm(r, date){
+  const v = (r.antes || []).find(x => date <= x.ate);
+  return (v ? v.schedule : r.schedule) || [];
+}
+/* Troca os horários de hoje em diante. */
+function mudarHorarios(r, schedule){
+  if(JSON.stringify(schedule) === JSON.stringify(r.schedule)) return;
+  const ontem = somaDias(iso(today), -1), ult = (r.antes || []).at(-1);
+  if((!r.desde || r.desde <= ontem) && !(ult && ult.ate >= ontem)) (r.antes = r.antes || []).push({ ate:ontem, schedule:r.schedule });
+  r.schedule = schedule;
+}
+/* Ocorrências num dia. O que foi marcado aparece sempre, mesmo que o dia
+   tenha saído da rotina depois. */
 function recurringFor(date){
   const dow = new Date(date + 'T00:00:00').getDay();
   const out = [];
   for(const r of state.recurring){
-    const slots = r.schedule || [];
-    for(let i = 0; i < slots.length; i++){
-      const s = slots[i];
-      if((s.days || []).includes(dow)){
-        out.push({ routine: r, slot: s, slotIndex: i, dow });
-      }
-    }
+    const marcada = !!entry(date, 's-' + r.id), n = out.length;
+    if(r.fim && date > r.fim && !marcada) continue;
+    horariosEm(r, date).forEach((s, i) => { if((s.days || []).includes(dow)) out.push({ routine:r, slot:s, slotIndex:i, dow }); });
+    if(marcada && out.length === n) out.push({ routine:r, slot:{ days:[dow], start:'', end:'' }, slotIndex:-1, dow });
   }
   return out;
 }
@@ -1877,29 +1958,38 @@ function setEntry(date, k, v){
   }
 }
 function status(date, id){ return entry(date, 's-' + id) || 'pending'; }
-/* Único lugar que marca um item. `q` troca a quantidade só desta vez. */
+/* Único lugar que marca um item. `q` troca a quantidade só desta vez.
+   'u-<item>' lembra uma quantidade corrigida à mão, para o caso de desmarcar sem querer. */
 function setStatus(date, id, v, q){
-  const antes = entry(date, 'c-' + id);
+  const c0 = entry(date, 'c-' + id), it = itemPorSid(id), id0 = c0 && Object.keys(c0.g)[0];
   setEntry(date, 's-' + id, v);
-  if(v !== 'done'){ setEntry(date, 'c-' + id, ''); return; }
-  let c = antes || carimbo(date, id);
+  if(v !== 'done'){
+    setEntry(date, 'c-' + id, '');
+    if(id0 && it && c0.g[id0] !== quantoVale(it)) setEntry(date, 'u-' + id, c0.g[id0]);
+    return;
+  }
+  let c = c0 || carimbo(date, id);
+  if(!c0 && !q) q = entry(date, 'u-' + id);
   if(q > 0){
     if(!Object.keys(c.g).length) c = carimbo(date, id);
     c = { g: Object.fromEntries(Object.keys(c.g).map(k => [k, q])) };
   }
+  setEntry(date, 'u-' + id, '');
   setEntry(date, 'c-' + id, c);
 }
 
+/* Mês sem ano: em dezembro, "Janeiro" é o do ano que vem. */
+const anoDoMes = m => Number($('goalYear').value) || today.getFullYear() + (m && MONTHS.indexOf(m) < today.getMonth() ? 1 : 0);
 function addGoal(){
   const name = $('goalName').value.trim();
   const type = $('goalType').value;
   const target = Number($('goalTarget').value);
-  const unit = $('goalUnit').value.trim() || 'itens';
+  const unit = $('goalUnit').value.trim();
   const category = ($('goalCategory') ? $('goalCategory').value : '').trim();
   const entryMode = $('goalEntryMode').value || 'sum';
   const startValue = entryMode === 'snapshot' && $('goalStartValue').value !== '' ? Number($('goalStartValue').value) : null;
   const month = $('goalMonth').value || '';
-  const year = Number($('goalYear').value) || new Date().getFullYear();
+  const year = anoDoMes(month);
   const deadline = $('goalDeadline').value || '';
   if(!name){ showToast('Dê um nome para a meta'); $('goalName').focus(); return; }
   if(!Number.isFinite(target) || target <= 0){
@@ -1996,7 +2086,7 @@ function conflict(newSchedule){
     if(!ns.start || !ns.end) continue;
     const s1 = tmin(ns.start), e1 = tmin(ns.end);
     if(s1 == null || e1 == null) continue;
-    for(const r of state.recurring){
+    for(const r of rotinasAtivas()){
       for(const s of (r.schedule || [])){
         if(!s.start || !s.end) continue;
         const overlapDays = (ns.days || []).some(d => (s.days || []).includes(d));
@@ -2016,13 +2106,14 @@ function addRec(){
   const days = [...document.querySelectorAll('.rec-day:checked')].map(x => Number(x.value));
   if(!title){ showToast('Dê um título à rotina'); $('recTitle').focus(); return; }
   if(!days.length){ showToast('Selecione pelo menos um dia da semana'); return; }
-  const schedule = [{ days, start, end }];
+  const schedule = [{ days, start, end }, ...lerSlots($('recSlots'))];
+  if(diaRepetido(schedule)){ showToast('Um mesmo dia está em dois horários'); return; }
   if(conflict(schedule)){ showToast('Já existe uma rotina nesse horário'); return; }
   state.recurring.push({
-    id: uuid(), title, goalId, priority, increment: lerQtd('rec'), schedule
+    id: uuid(), title, goalId, priority, increment: lerQtd('rec'), schedule, desde: iso(today)
   });
   $('recTitle').value = ''; $('recStart').value = ''; $('recEnd').value = ''; limparMeta('rec');
-  document.querySelectorAll('.rec-day').forEach(cb => { cb.checked = [1,2,3,4,5].includes(Number(cb.value)); });
+  document.querySelectorAll('.rec-day').forEach(cb => { cb.checked = false; }); $('recSlots').innerHTML = '';
   save();
   renderPlan(); renderToday(); renderWeek();
   showToast('Rotina adicionada');
@@ -2035,18 +2126,13 @@ function addRec(){
 function editRoutineSlot(routineId, dow, newStart, newEnd){
   const r = state.recurring.find(x => x.id === routineId);
   if(!r) return;
-  const slots = r.schedule || [];
-  const idx = slots.findIndex(s => (s.days || []).includes(dow));
-  if(idx < 0) return;
-  const slot = slots[idx];
-  if((slot.days || []).length === 1){
-    slot.start = newStart;
-    slot.end = newEnd;
-  } else {
-    // Remove o dow desse slot e cria um novo só para esse dow
-    slot.days = slot.days.filter(d => d !== dow);
-    slots.push({ days: [dow], start: newStart, end: newEnd });
-  }
+  // Copia antes de mexer: os horários antigos continuam valendo para o passado
+  const slots = JSON.parse(JSON.stringify(r.schedule || []));
+  const slot = slots.find(s => (s.days || []).includes(dow));
+  if(!slot) return;
+  if(slot.days.length === 1){ slot.start = newStart; slot.end = newEnd; }
+  else { slot.days = slot.days.filter(d => d !== dow); slots.push({ days:[dow], start:newStart, end:newEnd }); }
+  mudarHorarios(r, slots);
   save();
   showToast('Horário atualizado');
 }
@@ -2054,20 +2140,26 @@ function editRoutineSlot(routineId, dow, newStart, newEnd){
 async function deleteGoal(id){
   const ok = await showConfirm('Apagar esta meta e o que foi registrado nela? As rotinas e atividades ligadas continuam no app.', { label:'Apagar', danger:true });
   if(!ok) return;
+  const g0 = state.goals.find(g => g.id === id), i = state.goals.indexOf(g0);
+  if(!g0) return;
   // Numa série mensal, os itens passam para outro mês em vez de se soltarem
-  const g0 = state.goals.find(g => g.id === id), irma = g0 && seriesGoalsFor(g0).find(g => g.id !== id);
-  state.goals = state.goals.filter(g => g.id !== id);
-  [...state.recurring, ...state.events, ...state.specificDateTasks].forEach(x => { if(x.goalId === id) x.goalId = irma ? irma.id : ''; });
-  // Limpa entradas manuais e snapshots desta meta
-  for(const d of Object.keys(state.entries)){
-    delete state.entries[d]['m-' + id];
-    delete state.entries[d]['v-' + id];
-    for(const k in state.entries[d]) if(k.startsWith('c-')) delete state.entries[d][k].g[id];
-    if(!Object.keys(state.entries[d]).length) delete state.entries[d];
-  }
-  save();
-  renderPlan(); renderReport(); stats();
-  showToast('Meta apagada');
+  const irma = seriesGoalsFor(g0).find(g => g.id !== id), ligados = [], lanc = [];
+  comDesfazer('Meta apagada', () => {
+    state.goals = state.goals.filter(g => g.id !== id);
+    [...state.recurring, ...state.events, ...state.specificDateTasks].forEach(x => { if(x.goalId === id){ ligados.push(x.id); x.goalId = irma ? irma.id : ''; } });
+    for(const d of Object.keys(state.entries)){
+      for(const k of Object.keys(state.entries[d])){
+        const v = state.entries[d][k];
+        if(k === 'm-' + id || k === 'v-' + id){ lanc.push([d, k, v]); setEntry(d, k, ''); }
+        else if(k.startsWith('c-') && v.g[id]){ lanc.push([d, k, v.g[id]]); delete v.g[id]; }
+        if(!state.entries[d]) break;
+      }
+    }
+  }, () => {
+    state.goals.splice(i, 0, g0);
+    [...state.recurring, ...state.events, ...state.specificDateTasks].forEach(x => { if(ligados.includes(x.id)) x.goalId = id; });
+    lanc.forEach(([d, k, v]) => { if(!k.startsWith('c-')) setEntry(d, k, v); else if(entry(d, k)) entry(d, k).g[id] = v; });
+  });
 }
 
 function deleteEvent(id){
@@ -2076,19 +2168,14 @@ function deleteEvent(id){
 }
 
 async function deleteRec(id){
-  const ok = await showConfirm('Apagar esta rotina? O que ela já somou nas metas continua contando.', { label:'Apagar', danger:true });
+  const ok = await showConfirm('Apagar esta rotina? Ela sai de hoje em diante. O que você já fez continua no histórico e nas metas.', { label:'Apagar', danger:true });
   if(!ok) return;
-  const nome = (itemPorSid(id) || {}).title;
-  state.recurring = state.recurring.filter(r => r.id !== id);
-  for(const d of Object.keys(state.entries)){
-    const c = state.entries[d]['c-' + id];
-    if(c && Object.keys(c.g).length){ c.t = nome; continue; }
-    delete state.entries[d]['s-' + id]; delete state.entries[d]['c-' + id];
-    if(!Object.keys(state.entries[d]).length) delete state.entries[d];
-  }
-  save();
-  renderPlan(); renderToday(); renderWeek();
-  showToast('Rotina apagada');
+  const r = itemPorSid(id), i = state.recurring.indexOf(r);
+  if(!r) return;
+  const usada = Object.values(state.entries).some(d => d['s-' + id]);
+  comDesfazer('Rotina apagada',
+    () => { if(usada) r.fim = somaDias(iso(today), -1); else state.recurring = state.recurring.filter(x => x !== r); },
+    () => { const x = itemPorSid(id); if(x) delete x.fim; else state.recurring.splice(i, 0, r); });
 }
 
 /* Lança progresso manual em uma meta para a data de hoje (ou a data corrente) */
@@ -2167,6 +2254,13 @@ function setGoalOutcome(goalId, outcome, reason){
   save();
 }
 
+function novoPrazo(g, ds){
+  const de = g.month && Number(g.year) ? mesDaMeta(g) : null;
+  g.deadline = ds; g.month = MONTHS[Number(ds.slice(5, 7)) - 1]; g.year = Number(ds.slice(0, 4));
+  if(!g.inicio && de) g.inicio = de;
+  if(g.inicio && g.inicio >= mesDaMeta(g)) delete g.inicio;
+}
+
 /* ----- Estender prazo da meta em N meses (default 1) ----- */
 function extendDeadline(goalId, months){
   const g = state.goals.find(x => x.id === goalId);
@@ -2182,9 +2276,7 @@ function extendDeadline(goalId, months){
   }
   // Se já venceu há tempos, um mês a mais ainda cairia no passado
   if(dl < today) dl = new Date(today.getFullYear(), today.getMonth() + 1, 0);
-  g.deadline = iso(dl);
-  g.month = MONTHS[dl.getMonth()];
-  g.year = dl.getFullYear();
+  novoPrazo(g, iso(dl));
   g.outcome = 'pending';
   g.status = 'active';
   g.deadlineExtensions = (g.deadlineExtensions || 0) + m;
@@ -2225,14 +2317,11 @@ function editGoal(goalId, patch){
     if(dlStr){
       const dl = new Date(dlStr + 'T00:00:00');
       if(!isNaN(dl)){
-        g.deadline = dlStr;
-        // Sincroniza month/year para consistência com o resto do código
-        g.month = MONTHS[dl.getMonth()];
-        g.year = dl.getFullYear();
+        novoPrazo(g, dlStr);
       }
     } else {
       // O mês veio da data; sem ela, a meta fica sem prazo
-      if(g.deadline) g.month = g.year = null;
+      g.month = g.year = null; delete g.inicio;
       g.deadline = null;
     }
   }
@@ -2311,15 +2400,16 @@ function importBackup(file){
       const data = JSON.parse(e.target.result);
       const incoming = data.state || data;
       if(!incoming || typeof incoming !== 'object' || !Array.isArray(incoming.goals)){
-        showToast('Arquivo inválido: não parece ser um backup do Minha Rotina.');
+        showToast('Este arquivo não é uma cópia do Minha Rotina. Nada foi alterado', 5000);
         return;
       }
       const u = currentUser();
       showConfirm(
-        `Isso vai <strong>substituir TODOS os dados</strong> do usuário <strong>"${u}"</strong> pelos do arquivo importado.<br><br>Faça backup dos dados atuais antes de continuar.`,
+        `Isso vai <strong>substituir TODOS os dados</strong> do usuário <strong>"${u}"</strong> pelos do arquivo importado. Os atuais ficam guardados por 30 dias em Ajustes.`,
         { label:'Importar e substituir', danger:true }
       ).then(ok => {
         if(!ok) return;
+        if(!guardarAntes()) return;
         state = incoming;
         loadStateForCurrent_postProcess();
         save();
@@ -2328,7 +2418,8 @@ function importBackup(file){
         refreshSettings();
       });
     } catch(err){
-      showToast('Falha ao ler o arquivo: ' + err.message);
+      console.warn('importBackup:', err);
+      showToast('Este arquivo não é uma cópia do Minha Rotina, ou está incompleto. Nada foi alterado', 5000);
     }
   };
   reader.readAsText(file);
@@ -2360,6 +2451,9 @@ function loadStateForCurrent_postProcess(){
     }
   });
   carimbarAntigos();
+  state.recurring.forEach(r => {
+    if(!r.desde) r.desde = Object.keys(state.entries).filter(d => state.entries[d]['s-' + r.id]).sort()[0] || iso(today);
+  });
 }
 /* Outra aba ou janela salvou: usa os dados dela em vez de gravar por cima. */
 addEventListener('storage', e => { if(currentUser() && e.key === stateKey(currentUser())){ loadStateForCurrent(); renderAll(); } });
@@ -2392,11 +2486,13 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const dataCurta = ds => { const d = dataDe(ds); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3).toLowerCase()}`; };
 /* "+1 treino", "+3 treinos": a unidade é digitada no plural. */
 const uni = (q, u) => { u = u || ''; return Number(q) !== 1 ? u : /^meses$/i.test(u) ? 'mês' : u.replace(/ões$/i, 'ão').replace(/([aeiou])ns$/i, '$1m').replace(/([rz])es$/i, '$1').replace(/([^s])s$/i, '$1'); };
+/* Com o ano, quando não é o de agora. */
+const dataAno = ds => dataCurta(ds) + (dataDe(ds).getFullYear() !== new Date().getFullYear() ? ' de ' + dataDe(ds).getFullYear() : '');
 const vibra = n => { try{ navigator.vibrate && navigator.vibrate(n); }catch{} };
 
 function diaRelativo(ds){
   const n = Math.round((dataDe(ds) - dataDe(hojeIso())) / 864e5);
-  return n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' : `${DIAS[dataDe(ds).getDay()]}, ${dataCurta(ds)}`;
+  return n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' : `${DIAS[dataDe(ds).getDay()]}, ${dataAno(ds)}`;
 }
 
 /* ---------- Itens do dia: rotinas, eventos e atividades num formato só ---------- */
@@ -2405,12 +2501,12 @@ function itensDe(ds){
   recurringFor(ds).forEach(o => L.push({ tipo:'rec', id:o.routine.id, ref:o.routine, sid:o.routine.id, nome:o.routine.title, ini:o.slot.start || '', fim:o.slot.end || '', dow:o.dow }));
   eventsFor(ds).forEach(e => L.push({ tipo:'event', id:e.id, ref:e, sid:'ev:' + e.id, nome:e.title, ini:e.time || '', fim:e.endTime || '' }));
   tasksFor(ds).forEach(t => L.push({ tipo:'task', id:t.id, ref:t, sid:'task:' + t.id, nome:t.title, ini:t.time || '', fim:t.endTime || '' }));
-  L.forEach(i => { i.st = status(ds, i.sid); const c = contouPara(ds, i.sid); i.meta = i.st === 'done' ? c && c.meta : metaNoDia(i.ref.goalId, ds); });
+  L.forEach(i => { i.st = status(ds, i.sid); const c = contouPara(ds, i.sid); i.meta = i.st === 'done' ? c && c.meta : metaNoDia(i.ref.goalId, ds); i.fora = i.tipo === 'rec' && i.st === 'pending' && ds < i.ref.desde; });
   return L.sort((a, b) => (a.ini || '99').localeCompare(b.ini || '99') || a.nome.localeCompare(b.nome));
 }
 /* Cancelado não conta contra o dia. */
 function resumoDe(ds){
-  const v = itensDe(ds).filter(i => i.st !== 'canceled'), feitos = v.filter(i => i.st === 'done').length;
+  const v = itensDe(ds).filter(i => i.st !== 'canceled' && !i.fora), feitos = v.filter(i => i.st === 'done').length;
   return { total: v.length, feitos, pct: v.length ? feitos / v.length : 0 };
 }
 /* Dias seguidos com pelo menos um item feito; hoje em branco ainda não quebra. */
@@ -2508,7 +2604,7 @@ function cenaHTML(){
   </svg>`;
 }
 const faseDe = h => h < 5 || h >= 19 ? 'noite' : h < 9 ? 'manha' : h < 16 ? 'dia' : 'tarde';
-const CEU = { manha:'#F9D9BE', dia:'#F8DCCD', tarde:'#94454F', noite:'#371D27' };
+const CEU = { manha:'#F9D9BE', dia:'#F8DCCD', tarde:'#7E3843', noite:'#371D27' };
 document.querySelectorAll('[data-cena]').forEach(c => { c.insertAdjacentHTML('beforeend', '<div class="parapeito"></div>' + cenaHTML()); });
 $('bvPlanta').innerHTML = plantaHTML();
 crescer(document.querySelector('#loginScreen .planta'), 1);
@@ -2540,7 +2636,7 @@ function desenharCena(){
   const nome = cap(String(currentUser() || '').split('-')[0]);
   $('cenaData').textContent = eHoje ? cap(`${DIAS[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()].toLowerCase()}`) : cap(diaRelativo(ds).includes(',') ? DIAS[d.getDay()] : diaRelativo(ds));
   $('cenaOla').textContent = eHoje ? `${h < 5 ? 'Boa madrugada' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}, ${nome}` : `${d.getDate()} de ${MONTHS[d.getMonth()].toLowerCase()}`;
-  $('cenaFrase').textContent = !r.total ? 'Nada marcado para este dia.' : r.feitos === r.total ? 'Tudo feito.' : r.feitos ? `${r.feitos} de ${r.total} feitas.` : `${plural(r.total, 'coisa', 'coisas')} para fazer.`;
+  $('cenaFrase').textContent = !r.total ? 'Nada marcado.' : r.feitos === r.total ? 'Tudo feito.' : r.feitos ? `${r.feitos} de ${r.total} feitas.` : `${plural(r.total, 'coisa', 'coisas')} para fazer.`;
   const sq = streakCount(), selo = $('cenaSelo');
   selo.hidden = !(eHoje && sq > 0);
   selo.innerHTML = ic('fogo') + plural(sq, 'dia seguido', 'dias seguidos');
@@ -2563,11 +2659,11 @@ function desenharAgora(itens, ds){
   if(box.hidden) return null;
   const quando = !i.ini ? 'Quando der' : i.ini <= hm ? (i.fim && i.fim >= hm ? `Agora, até ${i.fim}` : `Era às ${i.ini}`) : `A seguir, às ${i.ini}`;
   box.className = 'agora';
-  box.innerHTML = `<div><small>${quando}</small><b>${esc(i.nome)}</b></div><button class="bt" data-a="marcar" data-k="${esc(i.sid)}">${ic('ok')}Feito</button>`;
+  box.innerHTML = `<div><small>${quando}</small><b>${esc(i.nome)}</b></div><button class="bt" data-a="marcar" data-k="${esc(i.sid)}" aria-label="Feito: ${esc(i.nome)}">${ic('ok')}Feito</button>`;
   return i;
 }
 function itemHTML(i, n){
-  const sub = [i.fim && i.ini ? `até ${i.fim}` : '', i.tipo === 'event' ? 'Evento' : '', i.meta ? esc(i.meta.name) : ''].filter(Boolean).join(' · ');
+  const sub = [i.fim && i.ini ? `até ${i.fim}${i.fim < i.ini ? ' do dia seguinte' : ''}` : '', i.tipo === 'event' ? 'Evento' : '', i.meta ? esc(nomeMeta(i.meta)) : ''].filter(Boolean).join(' · ');
   const cor = i.meta && categoryColor(i.meta.category), feito = i.st === 'done';
   return `<div class="it cartao ${i.st}${marcado === i.sid ? ' agora-ok' : ''}" style="--n:${n};${cor ? '--cat:' + cor : ''}" data-sid="${esc(i.sid)}">
     <button class="ck" role="checkbox" aria-checked="${feito}" aria-label="${esc(i.nome)}" data-a="marcar" data-k="${esc(i.sid)}"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.500"/><path class="p-ok" pathLength="1" d="m8.500 14.500 4 4 7.500-8.500"/><path class="p-x" pathLength="1" d="m10 10 8 8M18 10l-8 8"/><path class="p-t" pathLength="1" d="M9 14h10"/></svg></button>
@@ -2601,7 +2697,10 @@ function desenharFoco(){
 /* Diz na hora quanto a marcação somou, e onde. */
 function avisarMeta(ds, sid){
   const c = contouPara(ds, sid);
-  if(c) showToast(`+${numBR(c.q)} ${uni(c.q, c.meta.unit)} em ${c.meta.name}`);
+  avisarMeta.txt = c ? `+${numBR(c.q)} ${uni(c.q, c.meta.unit)} em ${nomeMeta(c.meta)}` : '';
+  if(c) showToast(avisarMeta.txt);
+  const it = itemPorSid(sid), st = status(ds, sid);
+  if(it) $('fala').textContent = `${it.title}: ${{ done:'feito', missed:'não fiz', canceled:'cancelado' }[st] || 'pendente'}`;
 }
 
 /* Marcar: a folha sai do botão e voa até o vaso. */
@@ -2634,7 +2733,7 @@ function definirStatus(sid, novo, origem, q){
 }
 function festejar(){
   vibra([14, 60, 20]);
-  showToast('Dia completo');
+  showToast('Dia completo' + (avisarMeta.txt ? ' · ' + avisarMeta.txt : ''));
   if(parado()) return;
   const f = document.querySelector('#cenaHoje .flor');
   const r = document.querySelector('#cenaHoje .galho').getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + 14;
@@ -2663,12 +2762,28 @@ function irParaDia(ds, sentido){
 /* ============================================================
    AGENDA
    ============================================================ */
+/* Semana e Mês olham para o mesmo dia, que vem do dia escolhido em Hoje. */
 let periodo = 'week', diaMes = hojeIso();
-function linhaAgenda(i, ds){
-  return `<p><time>${i.ini || '–'}</time><span class="${status(ds, i.sid) === 'done' ? 'f' : ''}">${esc(i.nome)}</span></p>`;
+function irAgenda(ds){ diaMes = ds; const d = dataDe(ds); curM = d.getMonth(); curY = d.getFullYear(); }
+/* Quando não sobra nada na semana mostrada, aponta o próximo compromisso. */
+function proximoHTML(ini, fim){
+  const hj = hojeIso();
+  if(fim < hj) return '';
+  for(let ds = ini > hj ? ini : hj; ds <= fim; ds = maisDias(ds, 1)) if(itensDe(ds).some(i => i.st === 'pending')) return '';
+  for(let n = 1; n <= 90; n++){
+    const ds = maisDias(fim, n), i = itensDe(ds).find(x => x.st === 'pending');
+    if(i) return `<div class="cartao linhas"><button data-a="irSemana" data-d="${ds}"><div class="m"><small style="margin:0 0 2px">A seguir</small><b>${esc(i.nome)}</b><small>${cap(diaRelativo(ds))}${i.ini ? ', às ' + i.ini : ''}</small></div>${seta}</button></div>`;
+  }
+  return '';
+}
+function linhaAgenda(i){
+  const nota = { missed:'Não fiz', canceled:'Cancelado' }[i.st];
+  return `<p><time>${i.ini || '–'}</time><span><span class="${i.st === 'done' || i.st === 'canceled' ? 'f' : ''}">${esc(i.nome)}</span>${nota ? `<small>${nota}</small>` : ''}</span></p>`;
 }
 /* Dia que já passou: quanto foi feito e o que ficou para trás. */
 function resumoPassado(L){
+  L = L.filter(i => i.st !== 'canceled');
+  if(!L.length) return '<span class="nota">Cancelado</span>';
   const f = L.filter(i => i.st === 'done').length, falta = L.filter(i => i.st !== 'done').map(i => esc(i.nome));
   return `<span><b>${f === L.length ? 'Tudo feito' : `${f} de ${L.length} feitas`}</b>${falta.length ? `<small>Faltou ${falta.slice(0, 2).join(', ')}${falta.length > 2 ? ` e mais ${falta.length - 2}` : ''}</small>` : ''}</span>`;
 }
@@ -2676,24 +2791,26 @@ function desenharAgenda(){
   document.querySelectorAll('[data-a=periodo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === periodo));
   const hj = hojeIso(), box = $('agendaCorpo');
   if(periodo === 'week'){
-    const r = iso(weekRef), ini = maisDias(r, -((dataDe(r).getDay() + 6) % 7)), fim = maisDias(ini, 6);
+    const r = diaMes, ini = maisDias(r, -((dataDe(r).getDay() + 6) % 7)), fim = maisDias(ini, 6);
     $('agendaTitulo').textContent = `${dataCurta(ini)} a ${dataCurta(fim)}`;
-    box.innerHTML = `<div class="sem">${[0,1,2,3,4,5,6].map(n => {
-      const ds = maisDias(ini, n), L = itensDe(ds).filter(i => i.st !== 'canceled'), d = dataDe(ds);
+    $('agendaHoje').hidden = hj >= ini && hj <= fim;
+    box.innerHTML = proximoHTML(ini, fim) + `<div class="sem">${[0,1,2,3,4,5,6].map(n => {
+      const ds = maisDias(ini, n), L = itensDe(ds).filter(i => !i.fora), d = dataDe(ds);
       return `<button class="sem-d cartao${ds === hj ? ' hoje' : ''}" style="--n:${n}" data-a="abrirDia" data-d="${ds}"><span class="sem-n">${WD[d.getDay()]}<b>${d.getDate()}</b></span><span class="sem-l">${L.length && ds < hj ? resumoPassado(L) : L.length ? L.map(i => linhaAgenda(i, ds)).join('') : '<span class="nota">Livre</span>'}</span></button>`;
     }).join('')}</div>`;
   } else {
     $('agendaTitulo').textContent = `${MONTHS[curM]} de ${curY}`;
+    $('agendaHoje').hidden = curM === new Date().getMonth() && curY === new Date().getFullYear();
     const p = new Date(curY, curM, 1), ini = maisDias(iso(p), -((p.getDay() + 6) % 7)), sem = Math.ceil((((p.getDay() + 6) % 7) + new Date(curY, curM + 1, 0).getDate()) / 7);
     if(dataDe(diaMes).getMonth() !== curM || dataDe(diaMes).getFullYear() !== curY) diaMes = curM === new Date().getMonth() && curY === new Date().getFullYear() ? hj : iso(p);
     let g = ['seg','ter','qua','qui','sex','sáb','dom'].map(x => `<small>${x}</small>`).join('');
     for(let n = 0; n < sem * 7; n++){
-      const ds = maisDias(ini, n), d = dataDe(ds), L = itensDe(ds), r = resumoDe(ds);
+      const ds = maisDias(ini, n), d = dataDe(ds), L = itensDe(ds).filter(i => !i.fora), r = resumoDe(ds);
       const nivel = r.pct >= 1 ? 'n3' : r.pct >= .5 ? 'n2' : r.pct > 0 ? 'n1' : '';
       const pontos = L.filter(i => i.tipo !== 'rec' && i.st === 'pending').slice(0, 3).map(i => `<i class="${i.tipo === 'event' ? 'ev' : ''}"></i>`).join('');
-      g += `<button class="mes-d ${nivel}${d.getMonth() !== curM ? ' fora' : ''}${ds === hj ? ' hoje' : ''}" data-a="diaMes" data-d="${ds}" aria-pressed="${ds === diaMes}" aria-label="${dataCurta(ds)}, ${plural(L.length, 'item', 'itens')}">${d.getDate()}<span>${pontos}</span></button>`;
+      g += `<button class="mes-d ${nivel}${d.getMonth() !== curM ? ' fora' : ''}${ds === hj ? ' hoje' : ''}" data-a="diaMes" data-d="${ds}" aria-pressed="${ds === diaMes}" aria-label="${dataCurta(ds)}, ${plural(L.length, 'item', 'itens')}${r.total ? `, ${r.feitos} de ${r.total} feitos` : ''}">${d.getDate()}<span>${pontos}</span></button>`;
     }
-    const L = itensDe(diaMes);
+    const L = itensDe(diaMes).filter(i => !i.fora);
     box.innerHTML = `<div class="cartao mes"><div class="mes-g">${g}</div><div class="legenda"><span><i></i>Atividade</span><span><i style="background:var(--mel)"></i>Evento</span><span><i style="background:var(--folha);opacity:.6"></i>Quanto foi feito</span></div></div>
       <h3 class="sec">${cap(diaRelativo(diaMes))}<button class="lk" data-a="abrirDia" data-d="${diaMes}">Abrir dia</button></h3>
       <div class="cartao">${L.length ? `<div class="sem-l" style="padding:16px 18px">${L.map(i => linhaAgenda(i, diaMes)).join('')}</div>` : '<p class="nota" style="padding:18px">Nada neste dia.</p>'}</div>`;
@@ -2715,7 +2832,7 @@ function prazoMeta(g, e){
   if(e === 'done' || e === 'failed' || e === 'canceled') return `<span class="etq ${e}">${ST_TXT[e]}</span>`;
   const n = daysUntilDeadline(g);
   if(n == null) return '';
-  const t = e === 'overdue' ? `Venceu ${dataCurta(iso(goalDeadlineDate(g)))}` : n <= 0 ? 'Último dia' : n === 1 ? 'Falta 1 dia' : n <= 31 ? `Faltam ${n} dias` : `Até ${dataCurta(iso(goalDeadlineDate(g)))}`;
+  const t = e === 'overdue' ? `Venceu ${dataAno(iso(goalDeadlineDate(g)))}` : n <= 0 ? 'Último dia' : n === 1 ? 'Falta 1 dia' : n <= 31 ? `Faltam ${n} dias` : `Até ${dataAno(iso(goalDeadlineDate(g)))}`;
   return `<span class="etq ${e}">${t}</span>`;
 }
 function metaHTML(g, pre){
@@ -2733,7 +2850,9 @@ function desenharMetas(){
   }
   const y = today.getFullYear(), m = today.getMonth(), T = state.goals.map(g => ({ g, e: effectiveStatus(g), dl: goalDeadlineDate(g) }));
   const abertos = [...box.querySelectorAll('details.mes-m')].reduce((o, d) => (o[d.dataset.k] = d.open, o), {});
-  const doMes = T.filter(x => x.e !== 'canceled' && x.dl && x.dl.getFullYear() === y && x.dl.getMonth() === m);
+  let doMes = T.filter(x => x.e !== 'canceled' && x.dl && x.dl.getFullYear() === y && x.dl.getMonth() === m);
+  const semMes = !doMes.length;
+  if(semMes) doMes = T.filter(x => x.e === 'active' || x.e === 'at-risk');
   const med = doMes.length ? Math.round(doMes.reduce((a, x) => a + (x.e === 'done' ? 100 : progressOf(x.g).percent), 0) / doMes.length) : 0;
   const ok = doMes.filter(x => x.e === 'done').length, risco = doMes.filter(x => x.e === 'at-risk').length;
   const F = [['all','Todas'],['active','Em andamento'],['at-risk','Prazo perto'],['overdue','Vencidas'],['done','Concluídas'],['failed','Não feitas'],['canceled','Canceladas']]
@@ -2746,7 +2865,7 @@ function desenharMetas(){
   const ks = Object.keys(grupos).sort((a, b) => peso(a) - peso(b) || (peso(a) === 3 ? b.localeCompare(a) : a.localeCompare(b)));
   const rol = box.querySelector('.filtros')?.scrollLeft || 0;
   box.innerHTML = `<div class="cartao painel"><span class="anel-n">${anel('mes', med, 108, 10, 'var(--rosa)')}<b data-num="${med}" data-chave="mes" data-suf="%">${med}%</b></span>
-      <div><p>${!doMes.length ? `Nenhuma meta para ${MONTHS[m].toLowerCase()}` : ok === doMes.length ? `Todas as metas de ${MONTHS[m].toLowerCase()} concluídas` : `${ok} de ${doMes.length} metas de ${MONTHS[m].toLowerCase()} concluídas`}</p><p class="nota" style="font-family:var(--texto);font-weight:400;font-size:.88rem">${risco ? plural(risco, 'está com o prazo perto', 'estão com o prazo perto') : doMes.length ? `Média de ${med}% no mês` : 'Crie uma no botão Nova'}</p></div></div>
+      <div><p>${!doMes.length ? 'Nenhuma meta em andamento' : semMes ? plural(doMes.length, 'meta em andamento', 'metas em andamento') : ok === doMes.length ? `Todas as metas de ${MONTHS[m].toLowerCase()} concluídas` : `${ok} de ${doMes.length} metas de ${MONTHS[m].toLowerCase()} concluídas`}</p><p class="nota" style="font-family:var(--texto);font-weight:400;font-size:.88rem">${risco ? plural(risco, 'está com o prazo perto', 'estão com o prazo perto') : doMes.length ? `Média de ${med}%${semMes ? '' : ' no mês'}` : 'Crie uma no botão Nova'}</p></div></div>
     <div class="filtros" role="group" aria-label="Filtrar metas">${F.map(([k, t, n]) => `<button data-a="filtro" data-f="${k}" aria-pressed="${k === currentFilter}">${t}<small>${n}</small></button>`).join('')}</div>` +
     (L.length ? ks.map(k => {
       const v = grupos[k].sort((a, b) => nivel(a.e) - nivel(b.e) || a.g.name.localeCompare(b.g.name)), c = v.filter(x => x.e === 'done').length;
@@ -2766,10 +2885,13 @@ function lancamentosHTML(g){
 /* O que soma nesta meta, e como ligar mais coisas a ela. */
 function ligadosHTML(g){
   const hj = hojeIso(), L = itensDaMeta(g).filter(x => !x.ref.date || (x.ref.date >= hj && status(x.ref.date, x.sid) !== 'done')).slice(0, 12);
-  const livres = state.recurring.filter(r => !mesmaMeta(g.id, r.goalId));
+  const livres = rotinasAtivas().filter(r => !mesmaMeta(g.id, r.goalId));
   return `<div class="soma"><h3 class="sec">O que soma aqui</h3>${L.length ? `<div class="linhas">${L.map(x => `<button ${x.ref.date ? `data-a="avulso" data-k="${esc(x.sid)}" data-d="${esc(x.ref.date)}"` : `data-a="rotina" data-id="${esc(x.sid)}"`}><div class="m"><b>${esc(x.ref.title)}</b><small>+${numBR(quantoVale(x.ref))} ${esc(uni(quantoVale(x.ref), g.unit))} ${x.ref.date ? '· ' + diaRelativo(x.ref.date) : 'cada vez'}</small></div>${seta}</button>`).join('')}</div>` : '<p class="nota">Ligue uma rotina ou atividade e ela soma sozinha quando você marcar como feita.</p>'}
-    <div class="grade">${livres.length ? `<label class="campo">Ligar uma rotina<select data-ligar="${esc(g.id)}"><option value="">Escolher</option>${livres.map(r => `<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('')}</select></label>` : `<button class="bt" data-a="criar" data-tipo="rec" data-meta="${esc(g.id)}">${ic('mais')}Rotina</button>`}<button class="bt" style="align-self:end;min-height:48px" data-a="criar" data-tipo="task" data-meta="${esc(g.id)}">${ic('mais')}Atividade</button></div></div>`;
+    <div class="grade">${livres.length ? `<label class="campo">Ligar uma rotina<select data-ligar="${esc(g.id)}"><option value="">Escolher</option>${livres.map(r => `<option value="${esc(r.id)}">${esc(r.title + ' · ' + diasTxt((r.schedule || []).flatMap(s => s.days || [])) + (r.schedule?.[0]?.start ? ', ' + r.schedule[0].start : ''))}</option>`).join('')}</select></label>` : `<button class="bt" data-a="criar" data-tipo="rec" data-meta="${esc(g.id)}">${ic('mais')}Rotina</button>`}<button class="bt" style="align-self:end;min-height:48px" data-a="criar" data-tipo="task" data-meta="${esc(g.id)}">${ic('mais')}Atividade</button></div></div>`;
 }
+document.addEventListener('change', e => {
+  if(e.target.name === 'entryMode') e.target.form.querySelectorAll('[data-so]').forEach(l => { l.hidden = l.dataset.so !== e.target.value; });
+});
 document.addEventListener('change', e => { const s = e.target.closest('[data-ligar]'); if(s && s.value) editarRotina(s.value, s.dataset.ligar); });
 function desenharMetaAberta(){
   const g = state.goals.find(x => x.id === metaAberta);
@@ -2782,9 +2904,10 @@ function desenharMetaAberta(){
       <label class="campo dois">Nome<input name="name" value="${esc(g.name)}"></label>
       <label class="campo dois">Como medir<select name="entryMode"><option value="sum">Somando</option><option value="snapshot" ${snap ? 'selected' : ''}>Pelo valor atual</option></select></label>
       <label class="campo">Quero chegar a<input name="target" type="number" step="any" value="${esc(g.target)}"></label><label class="campo">Unidade<input name="unit" value="${esc(g.unit || '')}"></label>
-      <label class="campo">Valor inicial<input name="startValue" type="number" step="any" value="${g.startValue ?? ''}"></label><label class="campo">Já feito antes<input name="baseline" type="number" step="any" min="0" value="${g.baseline || 0}"></label>
-      <label class="campo">Prazo<input name="deadline" type="date" value="${esc(g.deadline || '')}"></label><label class="campo">Categoria<input name="category" list="cats" value="${esc(g.category || '')}"></label>
+      <label class="campo dois" data-so="snapshot" ${snap ? '' : 'hidden'}>Valor em que comecei<input name="startValue" type="number" step="any" value="${g.startValue ?? ''}"></label><label class="campo dois" data-so="sum" ${snap ? 'hidden' : ''}>Já tinha feito antes de usar o app<input name="baseline" type="number" step="any" min="0" value="${g.baseline || 0}"></label>
+      <label class="campo">Prazo<input name="deadline" type="date" value="${esc(g.deadline || (goalDeadlineDate(g) ? iso(goalDeadlineDate(g)) : ''))}"></label><label class="campo">Categoria<input name="category" list="cats" value="${esc(g.category || '')}"></label>
       <div class="par dois"><button type="button" class="bt" data-a="editarMeta">Cancelar</button><button class="bt forte">Salvar</button></div></form>`;
+    fotografar();
     return;
   }
   x.innerHTML = `
@@ -2838,14 +2961,14 @@ function desenharPlano(){
   const hj = hojeIso(), av = [...state.events.map(e => ({ sid:'ev:' + e.id, nome:e.title, date:e.date, time:e.time, t:'Evento' })), ...(state.specificDateTasks || []).map(t => ({ sid:'task:' + t.id, nome:t.title, date:t.date, time:t.time, t:'Atividade' }))]
     .sort((a, b) => (a.date + (a.time || '99')).localeCompare(b.date + (b.time || '99')));
   const linha = x => `<button data-a="avulso" data-k="${esc(x.sid)}" data-d="${esc(x.date)}"><div class="m"><b>${esc(x.nome)}</b><small>${cap(diaRelativo(x.date))}${x.time ? ', às ' + esc(x.time) : ''} · ${x.t}</small></div>${seta}</button>`;
-  const fut = av.filter(x => x.date >= hj), pas = av.filter(x => x.date < hj).reverse();
-  $('planoCorpo').innerHTML = (state.recurring.length ? `<div class="rots">${state.recurring.map(r => {
+  const futuro = x => x.date >= hj && status(x.date, x.sid) === 'pending', fut = av.filter(futuro), pas = av.filter(x => !futuro(x)).reverse();
+  $('planoCorpo').innerHTML = (rotinasAtivas().length ? `<div class="rots">${rotinasAtivas().map(r => {
       const g = r.goalId && state.goals.find(x => x.id === r.goalId), H = historicoDe(r), val = H.filter(x => x !== 'canceled'), pc = val.length ? Math.round(val.filter(x => x === 'done').length / val.length * 100) : null;
       return `<button class="rot cartao toque" data-a="rotina" data-id="${esc(r.id)}"><div class="rot-c"><div><b>${esc(r.title)}</b>${(r.schedule || []).map(s => `<small>${diasTxt(s.days || [])}${s.start ? ` · ${esc(s.start)}${s.end ? ' às ' + esc(s.end) : ''}` : ''}</small>`).join('')}${g ? `<small>+${numBR(quantoVale(r))} ${esc(uni(quantoVale(r), g.unit))} em ${esc(g.name)}</small>` : ''}</div>
         ${pc != null ? `<div class="rot-p"><span class="num">${pc}%</span><small>feito</small></div>` : ''}</div>${H.length ? `<div class="hist" aria-hidden="true">${H.map(x => `<i class="${x}"></i>`).join('')}</div>` : ''}</button>`;
     }).join('')}</div>` : `<div class="cartao vazio"><h3>Nenhuma rotina ainda</h3><p class="nota">O que se repete toda semana entra aqui e aparece sozinho no dia certo.</p><button class="bt forte" data-a="criar" data-tipo="rec">${ic('mais')}Criar rotina</button></div>`) +
     (fut.length ? `<h3 class="sec">Próximos<small>${plural(fut.length, 'item', 'itens')}</small></h3><div class="cartao linhas">${fut.slice(0, 40).map(linha).join('')}</div>` : '') +
-    (pas.length ? `<details class="mes-m" ${$('planoCorpo').querySelector('details')?.open ? 'open' : ''}><summary>${ic('dir')}Já passaram<small>${plural(pas.length, 'item', 'itens')}</small></summary><div class="cartao linhas">${pas.slice(0, 60).map(linha).join('')}</div></details>` : '');
+    (pas.length ? `<details class="mes-m" ${$('planoCorpo').querySelector('details')?.open ? 'open' : ''}><summary>${ic('dir')}Feitos e passados<small>${plural(pas.length, 'item', 'itens')}</small></summary><div class="cartao linhas">${pas.slice(0, 60).map(linha).join('')}</div></details>` : '');
 }
 const pickDias = (nome, sel) => [1,2,3,4,5,6,0].map(d => `<label><input type="checkbox" ${nome} value="${d}" ${sel.includes(d) ? 'checked' : ''}>${WD[d]}</label>`).join('');
 const optPrio = p => ['low','medium','high'].map(k => `<option value="${k}" ${(p || 'medium') === k ? 'selected' : ''}>${PRIO_PT[k]}</option>`).join('');
@@ -2868,18 +2991,18 @@ function abrirItem(sid, ds){
   itemAberto = { sid, ds };
   const g = i.meta || metaNoDia(i.ref.goalId, ds), c = contouPara(ds, sid), lig = i.ref.goalId && state.goals.find(x => x.id === i.ref.goalId);
   const semMeta = lig && !g ? (lig.entryMode === 'snapshot' ? `${esc(lig.name)} é medida pelo valor atual. Registre o valor na própria meta.` : `${esc(lig.name)} não tem meta para ${MONTHS[dataDe(ds).getMonth()].toLowerCase()}, então não vai somar.`) : '';
-  abrirFolha(i.nome, `<p class="nota" style="margin-top:-6px">${[cap(diaRelativo(ds)), fmtTimeRange(i.ini, i.fim), c ? `somou ${numBR(c.q)} ${esc(uni(c.q, c.meta.unit))} em ${esc(c.meta.name)}` : i.st === 'done' && g ? `não somou em ${esc(g.name)}` : g ? 'conta para ' + esc(g.name) : ''].filter(Boolean).join(' · ')}</p>${semMeta ? `<div class="aviso"><span>${semMeta}</span></div>` : ''}
+  abrirFolha(i.nome, `<p class="nota" style="margin-top:-6px">${[cap(diaRelativo(ds)), fmtTimeRange(i.ini, i.fim), c ? `somou ${numBR(c.q)} ${esc(uni(c.q, c.meta.unit))} em ${esc(nomeMeta(c.meta))}` : i.st === 'done' && g ? `não somou em ${esc(nomeMeta(g))}` : g ? 'conta para ' + esc(nomeMeta(g)) : ''].filter(Boolean).join(' · ')}</p>${semMeta ? `<div class="aviso"><span>${semMeta}</span></div>` : ''}
     <div class="escolhas" role="group" aria-label="Situação">${[['done','ok','Feito'],['missed','x','Não fiz'],['canceled','traco','Cancelado'],['pending','volta','Pendente']].map(([k, c, t]) => `<button class="e-${k}" data-a="status" data-s="${k}" aria-pressed="${i.st === k}">${ic(c)}${t}</button>`).join('')}</div>
-    ${g ? `<form class="reg" data-form="quanto"><label class="campo">Quanto fez${g.unit ? ` (${esc(g.unit)})` : ''}<input name="v" type="number" step="any" min="0" inputmode="decimal" value="${c ? c.q : quantoVale(i.ref)}"></label><button class="bt forte">${c ? 'Corrigir' : i.st === 'done' ? 'Somar na meta' : 'Marcar feito'}</button></form>` : ''}
-    ${i.tipo === 'rec' ? `<form class="grade" data-form="horario" data-id="${esc(i.id)}" data-dow="${i.dow}"><label class="campo">Começa às<input name="i" type="time" value="${esc(i.ini)}" required></label><label class="campo">Termina às<input name="f" type="time" value="${esc(i.fim)}"></label><button class="bt dois">Mudar horário de ${DIAS[i.dow]}</button></form>
+    ${g && i.tipo !== 'rec' ? (i.st === 'done' && !c ? `<button class="bt" data-a="somarMeta">${ic('mais')}Somar na meta</button>` : '') : g ? `<form class="reg" data-form="quanto"><label class="campo">Quanto fez${g.unit ? ` (${esc(g.unit)})` : ''}<input name="v" type="number" step="any" min="0" inputmode="decimal" value="${c ? c.q : quantoVale(i.ref)}"></label><button class="bt forte">${c ? 'Corrigir' : i.st === 'done' ? 'Somar na meta' : 'Marcar feito'}</button></form>` : ''}
+    ${i.tipo === 'rec' && i.ref.fim ? '<p class="nota">Esta rotina foi apagada. Os dias feitos ficam no histórico.</p>' : i.tipo === 'rec' ? `<form class="grade" data-form="horario" data-id="${esc(i.id)}" data-dow="${i.dow}"><label class="campo">Começa às<input name="i" type="time" value="${esc(i.ini)}" required></label><label class="campo">Termina às<input name="f" type="time" value="${esc(i.fim)}"></label><button class="bt dois">Mudar horário de ${DIAS[i.dow]}</button></form>
       <button class="bt" data-a="rotina" data-id="${esc(i.id)}">${ic('lapis')}Editar rotina inteira</button>`
-    : `<form class="grade" data-form="editaAvulso"><label class="campo dois">Nome<input name="title" value="${esc(i.nome)}"></label><label class="campo dois">Dia<input name="date" type="date" value="${esc(i.ref.date)}"></label><label class="campo">Começa às<input name="time" type="time" value="${esc(i.ini)}"></label><label class="campo">Termina às<input name="endTime" type="time" value="${esc(i.fim)}"></label><label class="campo dois">Prioridade<select name="priority">${optPrio(i.ref.priority)}</select></label>${metaCamposHTML('ed', i.ref.goalId || '', i.ref.increment)}
+    : `<form class="grade" data-form="editaAvulso"><label class="campo dois">Nome<input name="title" value="${esc(i.nome)}"></label><label class="campo dois">Dia<input name="date" type="date" value="${esc(i.ref.date)}"></label><label class="campo">Começa às<input name="time" type="time" value="${esc(i.ini)}"></label><label class="campo">Termina às<input name="endTime" type="time" value="${esc(i.fim)}"></label><label class="campo dois">Prioridade<select name="priority">${optPrio(i.ref.priority)}</select></label>${metaCamposHTML('ed', i.ref.goalId || '', c ? c.q : i.ref.increment)}
       <div class="par dois"><button type="button" class="bt perigo" data-a="apagarAvulso">${ic('lixo')}Apagar</button><button class="bt forte">Salvar</button></div></form>`}`);
 }
 /* `desfazer` repõe só o que saiu, sem voltar atrás no que veio depois. */
 function comDesfazer(msg, fazer, desfazer){
   fazer(); save();
-  showToast(msg, 5500, () => { desfazer(); save(); });
+  showToast(msg, 8000, () => { desfazer(); save(); });
 }
 
 /* ============================================================
@@ -2901,45 +3024,128 @@ document.addEventListener('focusin', e => {
   if(e.target.matches('.folha input:not([type=checkbox]),.folha select,.folha textarea') && matchMedia('(pointer:coarse)').matches)
     setTimeout(() => { if(document.activeElement === e.target) e.target.scrollIntoView({ block:'center', behavior:parado() ? 'auto' : 'smooth' }); }, 300);
 });
+/* Um toque num campo numérico seleciona o valor: digitar substitui, não emenda. */
+document.addEventListener('focusin', e => {
+  if(e.target.type === 'number') setTimeout(() => { if(document.activeElement === e.target) e.target.select(); }, 60);
+  if(!e.target.closest('.cj')) focoFora = e.target;
+});
+let focoFora = null;
+/* O que está em foco, de um jeito que sobrevive a redesenhar a tela. */
+function chaveFoco(el){
+  if(!el || el === document.body || !el.closest) return null;
+  if(el.id) return '#' + CSS.escape(el.id);
+  const onde = el.closest('.folha') ? '#' + el.closest('.folha').id + ' ' : el.closest('.tela') ? '#' + el.closest('.tela').id + ' ' : '';
+  if(el.dataset.a) return onde + el.className.split(' ').filter(c => /^(ck|it-c|dia)$/.test(c)).map(c => '.' + c).join('') + ['a','k','d','id','f','p','n','o','tipo','tela'].filter(k => el.dataset[k] !== undefined).map(k => `[data-${k}="${CSS.escape(el.dataset[k])}"]`).join('');
+  if(el.name && el.form) return onde + `form[data-form="${el.form.dataset.form}"] [name="${el.name}"]`;
+  return null;
+}
+function refocar(el, chave){
+  const alvo = el && el.isConnected ? el : chave && document.querySelector(chave);
+  if(alvo) alvo.focus({ preventScroll:true });
+}
 function mostrarFolha(el){
   if(folhaOn === el) return;
   if(folhaOn) folhaOn.classList.remove('on');
-  else { focoAntes = document.activeElement; if(!(history.state && history.state.folha)) history.pushState({ folha:1 }, ''); }
+  else focoAntes = [document.activeElement, chaveFoco(document.activeElement)];
   folhaOn = el; el.style.transform = '';
   el.querySelector('.folha-x').scrollTop = 0;
   el.classList.add('on'); $('fundo').classList.add('on'); document.body.style.overflow = 'hidden';
   $('appScreen').inert = true;
   setTimeout(() => { if(folhaOn === el && !el.contains(document.activeElement)) el.querySelector('[data-a=fechar]').focus({ preventScroll:true }); }, 60);
+  acertarHistorico();
 }
 function abrirFolha(titulo, html){
   metaAberta = null;
   $('folhaT').textContent = titulo; $('folhaX').innerHTML = html;
+  fotografar();
   mostrarFolha($('folha')); $('folhaX').scrollTop = 0;
 }
-function fecharFolha(doVoltar){
+function fecharFolha(){
   if(!folhaOn) return;
   folhaOn.style.transform = '';
   folhaOn.classList.remove('on','puxa'); $('fundo').classList.remove('on'); document.body.style.overflow = '';
   $('appScreen').inert = false;
   folhaOn = null; metaAberta = itemAberto = null; editaMeta = verLanc = false;
-  if(focoAntes && document.contains(focoAntes)) focoAntes.focus({ preventScroll:true });
-  if(doVoltar !== true && history.state && history.state.folha) history.back();
+  if(focoAntes) refocar(...focoAntes);
+  acertarHistorico();
 }
-addEventListener('popstate', () => { if(!(history.state && history.state.folha)) fecharFolha(true); });
-$('fundo').onclick = () => fecharFolha();
+/* Formulários de edição sabem se mudaram desde que abriram. */
+const conteudo = f => [...f.elements].map(e => e.type === 'checkbox' ? e.checked : e.value).join('\u0001');
+function fotografar(){ $('folhaX').querySelectorAll('form[data-form^=edita],form[data-form=horario],form[data-form=quanto]').forEach(f => { f._ini = conteudo(f); }); }
+const mudou = f => !!f && f._ini !== undefined && conteudo(f) !== f._ini;
+async function tentarFechar(){
+  if(folhaOn === $('folha') && [...$('folhaX').querySelectorAll('form')].some(mudou)){
+    if(document.querySelector('.cj') || !await showConfirm('Sair sem salvar o que você mudou?', { label:'Descartar', danger:true, cancelar:'Continuar' })) return;
+  }
+  fecharFolha();
+}
+
+/* Voltar do Android: fecha o diálogo, depois a folha, depois volta para Hoje.
+   Cada camada aberta tem uma entrada no histórico; { n } diz quantas são. */
+let histIndo = 0;
+const camadas = () => ($('appScreen').style.display !== 'none' && telaAtual !== 'today' ? 1 : 0) + (folhaOn ? 1 : 0) + document.querySelectorAll('.cj').length;
+const noHistorico = () => (history.state && history.state.n) || 0;
+function acertarHistorico(){
+  if(histIndo) return;
+  const n = camadas();
+  while(noHistorico() < n) history.pushState({ n:noHistorico() + 1 }, '');
+  if(noHistorico() > n){
+    history.go(n - noHistorico());
+    histIndo = setTimeout(() => { histIndo = 0; acertarHistorico(); }, 600);
+  }
+}
+function fecharDialogo(cj){ const b = cj.querySelector('#_cmCancel,#_mc,#cpCancel'); b ? b.click() : cj.remove(); }
+addEventListener('popstate', () => {
+  if(histIndo){ clearTimeout(histIndo); histIndo = 0; acertarHistorico(); return; }
+  if(camadas() > noHistorico()){
+    const cj = [...document.querySelectorAll('.cj')].at(-1);
+    if(cj) fecharDialogo(cj); else if(folhaOn) tentarFechar(); else show('today');
+  }
+  setTimeout(acertarHistorico, 0);
+});
+/* Diálogos centrais: o resto fica inerte e o foco volta para quem abriu. */
+{
+  let volta = null, tinha = 0;
+  new MutationObserver(() => {
+    const n = document.querySelectorAll('.cj').length;
+    if(n === tinha) return;
+    if(n && !tinha) volta = [focoFora, chaveFoco(focoFora)];
+    document.querySelectorAll('.folha,#loginScreen').forEach(x => { x.inert = !!n; });
+    $('appScreen').inert = !!n || !!folhaOn;
+    if(!n && volta){ const a = document.activeElement; if(!a || a === document.body) refocar(...volta); volta = null; }
+    if(n > tinha) mostrarSenhas([...document.querySelectorAll('.cj')].at(-1));
+    tinha = n;
+    acertarHistorico();
+  }).observe(document.body, { childList:true });
+}
+/* "Mostrar" nos campos de senha. */
+function mostrarSenhas(el){
+  el.querySelectorAll('input[type=password]').forEach(i => {
+    i.setAttribute('aria-label', i.parentNode.textContent.trim());
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ver'; b.textContent = 'Mostrar'; b.setAttribute('aria-label', 'Mostrar senha');
+    b.onclick = e => { e.preventDefault(); const v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Ocultar' : 'Mostrar'; b.setAttribute('aria-label', v ? 'Ocultar senha' : 'Mostrar senha'); };
+    i.after(b);
+  });
+}
+mostrarSenhas($('loginScreen'));
+$('fundo').onclick = () => tentarFechar();
 addEventListener('keydown', e => {
-  if(e.key === 'Escape'){ const cj = document.querySelector('.cj'); if(cj) cj.remove(); else fecharFolha(); }
-  if(e.key === 'Tab' && folhaOn && !document.querySelector('.cj')){
-    const f = [...folhaOn.querySelectorAll('button,input,select,textarea,summary,a[href]')].filter(x => x.offsetParent && !x.disabled);
-    if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); }
-    else if(!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); }
+  const cj = [...document.querySelectorAll('.cj')].at(-1);
+  if(e.key === 'Escape'){ if(cj) fecharDialogo(cj); else tentarFechar(); }
+  const caixa = cj || folhaOn;
+  if(e.key === 'Tab' && caixa){
+    const f = [...caixa.querySelectorAll('button,input,select,textarea,summary,a[href]')].filter(x => x.offsetParent && !x.disabled);
+    const a = document.activeElement;
+    if(!caixa.contains(a) || (e.shiftKey && a === f[0])){ e.preventDefault(); (e.shiftKey ? f.at(-1) : f[0]).focus(); }
+    else if(!e.shiftKey && a === f.at(-1)){ e.preventDefault(); f[0].focus(); }
   }
 });
 document.querySelectorAll('.folha-c').forEach(c => {
   let y0 = null, dy = 0, t0;
   c.addEventListener('pointerdown', e => { if(e.target.closest('button') || innerWidth >= 1000) return; y0 = e.clientY; dy = 0; t0 = e.timeStamp; c.setPointerCapture(e.pointerId); c.parentNode.classList.add('puxa'); });
   c.addEventListener('pointermove', e => { if(y0 == null) return; dy = Math.max(0, e.clientY - y0); c.parentNode.style.transform = `translateY(${dy}px)`; });
-  const solta = e => { if(y0 == null) return; y0 = null; c.parentNode.classList.remove('puxa'); c.parentNode.style.transform = ''; if(dy > 110 || (dy > 30 && dy / (e.timeStamp - t0) > .6)) fecharFolha(); };
+  const solta = e => { if(y0 == null) return; y0 = null; c.parentNode.classList.remove('puxa'); c.parentNode.style.transform = ''; if(dy > 110 || (dy > 30 && dy / (e.timeStamp - t0) > .6)) tentarFechar(); };
   c.addEventListener('pointerup', solta); c.addEventListener('pointercancel', solta);
 });
 
@@ -2948,65 +3154,127 @@ function escolherTipo(t){
   document.querySelectorAll('[data-a=tipo]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tipo === t));
   document.querySelectorAll('#folhaCriar form').forEach(f => { f.hidden = f.dataset.form !== t; });
 }
+/* Trocar de tipo leva junto o que já foi digitado. */
+function trocarTipo(t){
+  const de = document.querySelector('#folhaCriar form:not([hidden])').dataset.form;
+  const par = { task:['taskTitle','taskDate','taskTime','taskEndTime'], event:['eventTitle','eventDate','eventTime','eventEndTime'], rec:['recTitle',null,'recStart','recEnd'], goal:['goalName'] };
+  if(de !== t) par[de].forEach((id, i) => {
+    const a = id && $(id), b = par[t][i] && $(par[t][i]);
+    if(!a || !b || !a.value || (b.value && i !== 1)) return;
+    b.value = a.value;
+    if(i === 0) a.value = '';
+  });
+  escolherTipo(t);
+}
 function abrirCriar(tipo, meta){
   ['rec','event','task'].forEach(id => { $(id + 'Meta').innerHTML = metaCamposHTML(id, meta || $(id + 'Goal')?.value || '', meta ? 1 : $(id + 'Qtd')?.value || 1); });
   metaAberta = null;
-  const base = telaAtual === 'agenda' && periodo === 'month' ? diaMes : telaAtual === 'today' ? diaSel() : hojeIso();
+  const base = telaAtual === 'agenda' ? diaMes : telaAtual === 'today' ? diaSel() : hojeIso();
   $('taskDate').value = $('eventDate').value = base;
   $('cats').innerHTML = [...new Set([...Object.keys(CATEGORY_COLORS), ...state.goals.map(g => g.category).filter(Boolean)])].map(c => `<option value="${esc(c)}">`).join('');
   escolherTipo(tipo); mostrarFolha($('folhaCriar'));
   if(matchMedia('(pointer:fine)').matches) setTimeout(() => document.querySelector(`#folhaCriar form[data-form=${tipo}] input`).focus(), 80);
 }
-$('recDias').innerHTML = pickDias('class="rec-day"', [1,2,3,4,5]);
+$('recDias').innerHTML = pickDias('class="rec-day"', []);
 $('goalMonth').insertAdjacentHTML('beforeend', MONTHS.map(m => `<option>${m}</option>`).join(''));
 $('goalYear').placeholder = new Date().getFullYear();
 $('goalEntryMode').onchange = e => { $('snapshotStartRow').style.display = e.target.value === 'snapshot' ? '' : 'none'; };
 
+/* Grava a edição de um evento ou atividade. Devolve false se algo precisa de correção. */
+async function salvarAvulso(f){
+  const d = new FormData(f), { sid, ds } = itemAberto, r = itemPorSid(sid), titulo = d.get('title').trim(), dia = d.get('date'), goalId = d.get('goalId');
+  if(!r){ fecharFolha(); showToast('Este item já foi apagado'); return false; }
+  if(!titulo) return recusa('Dê um nome', f.elements.title);
+  if(!dia) return recusa('Escolha o dia', f.elements.date);
+  if(!qtdOk(f) || !await horaOk(d.get('time'), d.get('endTime'))) return false;
+  const s = status(ds, sid), c = contouPara(ds, sid), trocou = !(goalId === (r.goalId || '') || mesmaMeta(goalId, r.goalId));
+  const inc = goalId && Number(d.get('increment')) > 0 ? Number(d.get('increment')) : quantoVale(r);
+  Object.assign(r, { title:titulo, date:dia, time:d.get('time'), endTime:d.get('endTime'), priority:d.get('priority'), goalId, increment:inc });
+  if(s === 'done' && c && !trocou && dia === ds) setEntry(ds, 'c-' + sid, { g:{ [c.meta.id]:inc } });
+  else if(trocou || dia !== ds){
+    ['s-','c-','u-'].forEach(k => setEntry(ds, k + sid, ''));
+    if(s !== 'pending') setStatus(dia, sid, s);
+    if(s === 'done' && !c && !trocou) setEntry(dia, 'c-' + sid, { g:{} });   // tirado da meta à mão: continua fora
+  }
+  itemAberto.ds = dia;
+  save();
+  return true;
+}
+const lerSlots = el => [...el.querySelectorAll('.slot')].map(s => ({ days:[...s.querySelectorAll('.sd:checked')].map(x => Number(x.value)), start:s.querySelector('.si').value, end:s.querySelector('.sf').value })).filter(s => s.days.length);
+const diaRepetido = sch => { const v = sch.flatMap(s => s.days); return new Set(v).size !== v.length; };
+function recusa(msg, campo){ showToast(msg, 3500); if(campo) campo.focus(); return false; }
+/* Quantidade que uma marcação soma: vazia ou zero não passa. */
+function qtdOk(form){
+  const s = form.querySelector('[data-meta]'), i = form.querySelector('[name=increment]');
+  if(!s || !s.value || i.parentNode.hidden) return true;
+  const v = Number(i.value);
+  return v > 0 && v <= 1e9 ? true : recusa('Digite quanto soma, um número maior que zero', i);
+}
+async function horaOk(ini, fim){
+  if(!ini || !fim || fim > ini) return true;
+  if(fim === ini) return recusa('O início e o término estão no mesmo horário');
+  return showConfirm(`Termina às <b>${fim}</b>, antes de começar, às <b>${ini}</b>. É no dia seguinte?`, { label:'Dia seguinte', cancelar:'Corrigir' });
+}
+async function podeCriar(tipo, f){
+  if(!qtdOk(f)) return false;
+  if(tipo !== 'rec') return horaOk($(tipo + 'Time').value, $(tipo + 'EndTime').value);
+  if(!await horaOk($('recStart').value, $('recEnd').value)) return false;
+  for(const s of lerSlots($('recSlots'))) if(!await horaOk(s.start, s.end)) return false;
+  return true;
+}
+async function metaOk(){
+  const mes = $('goalMonth').value, alvo = Number($('goalTarget').value);
+  if(alvo > 1e9) return recusa('Esse número é grande demais', $('goalTarget'));
+  const prazo = $('goalDeadline').value || (mes ? iso(new Date(anoDoMes(mes), MONTHS.indexOf(mes) + 1, 0)) : '');
+  if(!$('goalName').value.trim() || !(alvo > 0) || !prazo || prazo >= hojeIso()) return true;
+  return showConfirm(`O prazo, <b>${dataCurta(prazo)} de ${prazo.slice(0, 4)}</b>, já passou. Criar assim mesmo?`, { label:'Criar assim', cancelar:'Corrigir' });
+}
 const formularios = {
-  task: () => criou(addTask, () => state.specificDateTasks.length), rec: () => criou(addRec, () => state.recurring.length),
-  event: () => criou(addEvent, () => state.events.length), goal: () => criou(addGoal, () => state.goals.length),
+  async task(d, f){ if(!$('taskTitle').value.trim() || await podeCriar('task', f)) criouNoDia(addTask, () => state.specificDateTasks.length, $('taskDate').value, 'Atividade'); },
+  async event(d, f){ if(!$('eventTitle').value.trim() || await podeCriar('event', f)) criouNoDia(addEvent, () => state.events.length, $('eventDate').value, 'Evento'); },
+  async rec(d, f){ if(!$('recTitle').value.trim() || await podeCriar('rec', f)) criou(addRec, () => state.recurring.length); },
+  async goal(){ if(await metaOk()) criou(addGoal, () => state.goals.length); },
   registro(d){
     const g = state.goals.find(x => x.id === metaAberta), v = Number(d.get('v'));
-    if(d.get('v') === '' || !Number.isFinite(v) || (g.entryMode !== 'snapshot' && v <= 0)){ showToast('Digite um número'); return; }
+    if(d.get('v') === '' || !Number.isFinite(v) || Math.abs(v) > 1e9 || (g.entryMode !== 'snapshot' && v <= 0)){ showToast('Digite um número'); return; }
     g.entryMode === 'snapshot' ? updateSnapshot(g.id, v, hojeIso()) : logManualProgress(g.id, v, hojeIso());
   },
   quanto(d){
     const v = Number(d.get('v'));
-    if(!(v > 0)){ showToast('Digite um número maior que zero'); return; }
+    if(!(v > 0 && v <= 1e9)){ showToast('Digite um número maior que zero'); return; }
     mudarStatus('done', v);
   },
-  horario(d, f){ editRoutineSlot(f.dataset.id, Number(f.dataset.dow), d.get('i'), d.get('f')); fecharFolha(); },
-  editaAvulso(d){
-    const r = itemPorSid(itemAberto.sid), titulo = d.get('title').trim(), { sid, ds } = itemAberto;
-    if(!titulo || !d.get('date')){ showToast(titulo ? 'Escolha o dia' : 'Dê um nome'); return; }
-    const s = status(ds, sid), c = contouPara(ds, sid), inc = Number(d.get('increment')) || 1;
-    const mudou = d.get('date') !== ds || inc !== quantoVale(r) || !(d.get('goalId') === (r.goalId || '') || mesmaMeta(d.get('goalId'), r.goalId));
-    const q = c && inc === quantoVale(r) ? c.q : undefined;      // quantidade corrigida à mão continua valendo
-    Object.assign(r, { title:titulo, date:d.get('date'), time:d.get('time'), endTime:d.get('endTime'), priority:d.get('priority'), goalId:d.get('goalId'), increment:inc });
-    if(mudou){ setStatus(ds, sid, ''); if(s !== 'pending') setStatus(r.date, sid, s, q); }
-    save(); fecharFolha(); showToast('Alterações salvas');
+  async horario(d, f){
+    if(!await horaOk(d.get('i'), d.get('f'))) return;
+    editRoutineSlot(f.dataset.id, Number(f.dataset.dow), d.get('i'), d.get('f')); fecharFolha();
   },
+  async editaAvulso(d, f){ if(await salvarAvulso(f)){ fecharFolha(); showToast('Alterações salvas'); } },
   async editaRot(d, f){
     const r = state.recurring.find(x => x.id === f.dataset.id), titulo = d.get('title').trim();
-    const sch = [...f.querySelectorAll('.slot')].map(s => ({ days:[...s.querySelectorAll('.sd:checked')].map(x => Number(x.value)), start:s.querySelector('.si').value, end:s.querySelector('.sf').value })).filter(s => s.days.length);
-    if(!titulo || !sch.length){ showToast(titulo ? 'Escolha pelo menos um dia' : 'Dê um nome'); return; }
-    const vistos = sch.flatMap(s => s.days);
-    if(new Set(vistos).size !== vistos.length){ showToast('Um mesmo dia está em dois horários'); return; }
-    const nova = d.get('goalId'), trocou = !(nova === (r.goalId || '') || mesmaMeta(nova, r.goalId)), inc = Number(d.get('increment')) || 1, hj = hojeIso();
-    const refaz = status(hj, r.id) === 'done' && (trocou || inc !== quantoVale(r));
-    Object.assign(r, { title:titulo, schedule:sch, goalId:nova, increment:inc, priority:d.get('priority') });
-    if(refaz){ setStatus(hj, r.id, ''); setStatus(hj, r.id, 'done'); }
-    save(); fecharFolha(); showToast('Rotina salva');
+    const sch = lerSlots(f);
+    if(!r || r.fim){ fecharFolha(); showToast('Esta rotina já foi apagada'); return; }
+    if(!titulo) return recusa('Dê um nome', f.elements.title);
+    if(!sch.length) return recusa('Escolha pelo menos um dia');
+    if(diaRepetido(sch)) return recusa('Um mesmo dia está em dois horários');
+    if(!qtdOk(f)) return;
+    for(const s of sch) if(!await horaOk(s.start, s.end)) return;
+    // O que já foi marcado, inclusive hoje, fica como está
+    const nova = d.get('goalId'), trocou = !(nova === (r.goalId || '') || mesmaMeta(nova, r.goalId)), inc = nova && Number(d.get('increment')) > 0 ? Number(d.get('increment')) : quantoVale(r);
+    const avisa = (trocou || inc !== quantoVale(r)) && contouPara(hojeIso(), r.id);
+    mudarHorarios(r, sch);
+    Object.assign(r, { title:titulo, goalId:nova, increment:inc, priority:d.get('priority') });
+    save(); fecharFolha(); showToast(avisa ? 'Rotina salva. Vale para as próximas marcações' : 'Rotina salva', avisa ? 4000 : 2400);
     const L = trocou && nova ? vezesSemMeta(r) : [];
     if(!L.length) return;
     const g = state.goals.find(x => x.id === nova);
-    if(!await showConfirm(`Você já fez <b>${esc(r.title)}</b> ${plural(L.length, 'vez', 'vezes')} antes de ligar a esta meta. Somar também em <b>${esc(g.name)}</b>?`, { label:'Somar', cancelar:'Só daqui para a frente' })) return;
+    if(!await showConfirm(`Você já fez <b>${esc(r.title)}</b> ${plural(L.length, 'vez', 'vezes')} sem somar em nenhuma meta. Somar também em <b>${esc(g.name)}</b>?`, { label:'Somar', cancelar:'Só as próximas' })) return;
     L.forEach(ds => setEntry(ds, 'c-' + r.id, carimbo(ds, r.id)));
     save(); showToast(`${plural(L.length, 'vez somada', 'vezes somadas')} na meta`);
   },
-  editaMeta(d){
+  editaMeta(d, f){
     const g = state.goals.find(x => x.id === metaAberta);
-    if(!(Number(d.get('target')) > 0)){ showToast('Digite aonde quer chegar'); return; }
+    if(!d.get('name').trim()) return recusa('Dê um nome', f.elements.name);
+    if(!(Number(d.get('target')) > 0 && Number(d.get('target')) <= 1e9)) return recusa('Digite aonde quer chegar', f.elements.target);
     editaMeta = false;
     const p = Object.fromEntries(['name','category','target','unit','baseline','entryMode','startValue','deadline'].map(k => [k, d.get(k)]));
     if(p.startValue === '') p.startValue = NaN;
@@ -3014,14 +3282,38 @@ const formularios = {
   },
   email(d){ $('setEmail').value = d.get('email'); if(saveAccountEmail()) fecharFolha(); refreshSettings(); }
 };
+/* Criou para outro dia: a Agenda vai até lá, e o aviso diz quando é. */
+function criouNoDia(fn, conta, ds, tipo){
+  const n = conta();
+  criou(fn, conta);
+  if(conta() === n) return;
+  if(telaAtual === 'agenda') irAgenda(ds);
+  showToast(`${tipo} para ${diaRelativo(ds)}`);
+}
 function criou(fn, conta){ const n = conta(); fn(); if(conta() > n) fecharFolha(); }
-document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; formularios[f.dataset.form]?.(new FormData(f), f); });
+const ultimoEnvio = {};
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, n = f.dataset.form, agora = performance.now();
+  if(agora - (ultimoEnvio[n] || -1e9) < 450) return;      // toque duplo
+  ultimoEnvio[n] = agora;
+  formularios[f.dataset.form]?.(new FormData(f), f);
+});
 
 /* ============================================================
    AÇÕES
    ============================================================ */
-/* Muda o item aberto na folha, com a folha voando quando ele está em Hoje. */
-function mudarStatus(novo, q){
+/* Muda o item aberto na folha, com a folha voando quando ele está em Hoje.
+   O que foi editado ali e ainda não foi salvo vai junto. */
+async function mudarStatus(novo, q){
+  const fx = $('folhaX'), av = fx.querySelector('form[data-form=editaAvulso]'), ho = fx.querySelector('form[data-form=horario]'), qt = fx.querySelector('form[data-form=quanto]');
+  if(mudou(av) && !await salvarAvulso(av)) return;
+  if(mudou(ho)){
+    const d = new FormData(ho);
+    if(!await horaOk(d.get('i'), d.get('f'))) return;
+    editRoutineSlot(ho.dataset.id, Number(ho.dataset.dow), d.get('i'), d.get('f'));
+  }
+  if(novo === 'done' && q === undefined && mudou(qt) && Number(qt.elements.v.value) > 0) q = Number(qt.elements.v.value);
   const { sid, ds } = itemAberto;
   fecharFolha();
   if(ds === diaSel() && telaAtual === 'today'){ definirStatus(sid, novo, document.querySelector(`#todayList [data-sid="${CSS.escape(sid)}"] .ck`), q); return; }
@@ -3029,15 +3321,17 @@ function mudarStatus(novo, q){
   avisarMeta(ds, sid); save();
 }
 const acoes = {
-  zerar: abrirZerar, zerarJa, voltarAntes, baixarCopia: () => exportBackup(),
-  ir: b => show(b.dataset.tela), fechar: () => fecharFolha(), criar: b => abrirCriar(b.dataset.tipo, b.dataset.meta), tipo: b => escolherTipo(b.dataset.tipo),
+  zerar: abrirZerar, zerarJa, voltarAntes, recuperar, baixarCopia: () => exportBackup(),
+  ir: b => show(b.dataset.tela), fechar: () => tentarFechar(), criar: b => abrirCriar(b.classList.contains('nav-mais') ? { report:'goal', plan:'rec' }[telaAtual] || 'task' : b.dataset.tipo, b.dataset.meta), tipo: b => trocarTipo(b.dataset.tipo),
+  diasRec(b){ const d = b.dataset.d.split(','); document.querySelectorAll('.rec-day').forEach(c => { c.checked = d.includes(c.value); }); },
+  maisSlotRec(){ $('recSlots').insertAdjacentHTML('beforeend', slotHTML({ days:[] })); },
   tema(){ localStorage.setItem('rt:tema', raiz.dataset.tema === 'escuro' ? 'claro' : 'escuro'); pintarHora(); },
   definirTema(b){ localStorage.setItem('rt:tema', b.dataset.t); pintarHora(); refreshSettings(); },
   dia: b => { if(b.dataset.d !== diaSel()) irParaDia(b.dataset.d); }, diaHoje: () => irParaDia(hojeIso()), semana: b => irParaDia(maisDias(diaSel(), 7 * b.dataset.n), +b.dataset.n),
   escolherDia(){ const i = $('todayDate'); try{ i.showPicker(); }catch{ i.focus(); i.click(); } },
   marcar(b){ const s = b.dataset.k, i = itensDe(diaSel()).find(x => x.sid === s); if(i) definirStatus(s, i.st === 'done' ? 'pending' : 'done', b); },
   item: b => abrirItem(b.dataset.k, diaSel()), avulso: b => abrirItem(b.dataset.k, b.dataset.d),
-  status: b => mudarStatus(b.dataset.s),
+  status: b => mudarStatus(b.dataset.s), somarMeta(){ mudarStatus('done', quantoVale(itemPorSid(itemAberto.sid))); },
   apagarAvulso(){
     const { sid, ds } = itemAberto; fecharFolha();
     const ev = sid.startsWith('ev:'), r = itemPorSid(sid), s = entry(ds, 's-' + sid), c = entry(ds, 'c-' + sid), k = contouPara(ds, sid);
@@ -3046,10 +3340,11 @@ const acoes = {
       () => { (ev ? state.events : state.specificDateTasks).push(r); setEntry(ds, 's-' + sid, s); setEntry(ds, 'c-' + sid, c); });
   },
   rotina: b => editarRotina(b.dataset.id), maisSlot: () => { $('slots').insertAdjacentHTML('beforeend', slotHTML({ days:[] })); },
-  async apagarRotina(b){ await deleteRec(b.dataset.id); if(!state.recurring.some(r => r.id === b.dataset.id)) fecharFolha(); },
+  async apagarRotina(b){ await deleteRec(b.dataset.id); const r = itemPorSid(b.dataset.id); if(!r || r.fim) fecharFolha(); },
   periodo(b){ periodo = b.dataset.p; desenhar(); animar('agendaCorpo', 1); },
-  passo(b){ const n = +b.dataset.n; if(periodo === 'week') weekRef = dataDe(maisDias(iso(weekRef), 7 * n)); else { const d = new Date(curY, curM + n, 1); curM = d.getMonth(); curY = d.getFullYear(); } desenhar(); animar('agendaCorpo', n); },
-  diaMes(b){ diaMes = b.dataset.d; const d = dataDe(diaMes); curM = d.getMonth(); curY = d.getFullYear(); desenhar(); $('agendaCorpo').lastElementChild.scrollIntoView({ block:'nearest', behavior:parado() ? 'auto' : 'smooth' }); }, abrirDia(b){ $('todayDate').value = b.dataset.d; show('today'); },
+  passo(b){ const n = +b.dataset.n; if(periodo === 'week') irAgenda(maisDias(diaMes, 7 * n)); else { const d = new Date(curY, curM + n, 1); curM = d.getMonth(); curY = d.getFullYear(); } desenhar(); animar('agendaCorpo', n); },
+  irSemana(b){ irAgenda(b.dataset.d); desenhar(); animar('agendaCorpo', 1); }, agendaHoje(){ const s = diaMes > hojeIso() ? -1 : 1; irAgenda(hojeIso()); desenhar(); animar('agendaCorpo', s); },
+  diaMes(b){ irAgenda(b.dataset.d); desenhar(); $('agendaCorpo').lastElementChild.scrollIntoView({ block:'nearest', behavior:parado() ? 'auto' : 'smooth' }); }, abrirDia(b){ $('todayDate').value = b.dataset.d; show('today'); },
   filtro(b){ currentFilter = b.dataset.f; $('metasCorpo').querySelectorAll('details').forEach(d => d.remove()); desenhar(); }, vencidas(){ currentFilter = 'overdue'; show('report'); },
   meta(b){ abrirFolha('', ''); metaAberta = b.dataset.id; editaMeta = false; desenharMetaAberta(); },
   editarMeta(){ editaMeta = !editaMeta; desenharMetaAberta(); }, maisUm(b){ vibra(8); logManualProgress(b.dataset.id, 1, hojeIso()); },
@@ -3076,15 +3371,18 @@ let pendente = false;
 function desenhar(){
   pendente = false;
   if($('appScreen').style.display === 'none') return;
+  const el = document.activeElement, chave = chaveFoco(el);
   telas[telaAtual]();
   soltarMovimento($('view-' + telaAtual));
   if(metaAberta && !editaMeta) desenharMetaAberta();
+  if(chave && !el.isConnected) refocar(null, chave);
 }
 function renderAll(){ if(!pendente){ pendente = true; queueMicrotask(() => { if(pendente) desenhar(); }); } }
 const renderPlan = renderAll, renderToday = renderAll, renderWeek = renderAll, renderMonth = renderAll, renderReport = renderAll, stats = renderAll;
 function animar(id, sentido){ const l = $(id); l.style.setProperty('--sentido', sentido); l.classList.remove('vai'); void l.offsetWidth; l.classList.add('vai'); }
 function show(nome){
   if(nome === 'week' || nome === 'month'){ periodo = nome; nome = 'agenda'; }
+  if(nome === 'agenda' && telaAtual !== 'agenda') irAgenda(diaSel());
   telaAtual = nome;
   document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa','entra'));
   document.querySelectorAll('.nav .aba').forEach(a => { const on = a.dataset.tela === nome; a.classList.toggle('ativa', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
@@ -3096,12 +3394,13 @@ function show(nome){
   t.querySelectorAll('.miolo>*').forEach((n, i) => n.style.setProperty('--i', Math.min(i, 9)));
   clearTimeout(show._t); show._t = setTimeout(() => t.classList.remove('entra'), 1200);
   scrollTo(0, 0); pintarHora();
+  acertarHistorico();
 }
 /* Vira o dia com o app aberto, e a cena acompanha a hora. */
 function conferirRelogio(){
   if(iso(today) !== hojeIso()){
     if(diaSel() === iso(today)) $('todayDate').value = hojeIso();
-    today = new Date(); curM = today.getMonth(); curY = today.getFullYear(); weekRef = today;
+    today = new Date(); curM = today.getMonth(); curY = today.getFullYear(); irAgenda(hojeIso());
   }
   today = new Date();
   pintarHora();
@@ -3140,10 +3439,11 @@ $('seed').onclick = async () => {
   if(state.goals.length || state.events.length || state.recurring.length || state.specificDateTasks.length){
     if(!await showConfirm('Os dados de exemplo <b>substituem tudo</b> que está nesta conta. Continuar?', { label:'Substituir', danger:true })) return;
   }
+  if(!guardarAntes()) return;
   const agora = new Date().toISOString(), hj = hojeIso(), fimMes = iso(new Date(today.getFullYear(), today.getMonth() + 1, 0));
   const meta = (name, target, unit, category, extra) => ({ id:uuid(), name, type:'count', target, unit, category, baseline:0, status:'active', source:'manual', entryMode:'sum', startValue:null, outcome:'pending', failReason:'', deadlineExtensions:0, deadline:fimMes, month:MONTHS[today.getMonth()], year:today.getFullYear(), createdAt:agora, updatedAt:agora, ...extra });
   const g = [meta('Treinar muay thai', 12, 'treinos', 'Saúde'), meta('Ler 400 páginas', 400, 'páginas', 'Leitura', { baseline:180 }), meta('Chegar aos 80 kg', 80, 'kg', 'Saúde', { entryMode:'snapshot', startValue:88, deadline:null, month:null, year:null }), meta('Entregar o artigo', 1, 'entrega', 'Acadêmicos', { outcome:'done', status:'archived', baseline:1 })];
-  const r = [['Treino de muay thai',[1,3,5],'18:00','19:20',g[0].id],['Aula de inglês',[2,4],'08:00','09:00',''],['Leitura antes de dormir',[0,1,2,3,4,5,6],'22:00','22:40',''],['Escrever a dissertação',[1,2,3,4,5],'09:30','11:30','']].map(([title, days, start, end, goalId]) => ({ id:uuid(), title, goalId, priority:'medium', increment:1, schedule:[{ days, start, end }] }));
+  const r = [['Treino de muay thai',[1,3,5],'18:00','19:20',g[0].id],['Aula de inglês',[2,4],'08:00','09:00',''],['Leitura antes de dormir',[0,1,2,3,4,5,6],'22:00','22:40',''],['Escrever a dissertação',[1,2,3,4,5],'09:30','11:30','']].map(([title, days, start, end, goalId]) => ({ id:uuid(), title, goalId, priority:'medium', increment:1, desde:maisDias(hj, -30), schedule:[{ days, start, end }] }));
   Object.assign(state, { goals:g, recurring:r, entries:{},
     events:[{ id:uuid(), title:'Consulta médica', date:hj, time:'14:30', endTime:'', priority:'high', goalId:'' }, { id:uuid(), title:'Viagem', date:maisDias(hj, 6), time:'09:00', endTime:'', priority:'medium', goalId:'' }],
     specificDateTasks:[{ id:uuid(), title:'Fazer compras', date:hj, time:'', endTime:'', priority:'medium', goalId:'', createdAt:agora }, { id:uuid(), title:'Pagar o condomínio', date:maisDias(hj, 2), time:'10:00', endTime:'', priority:'high', goalId:'', createdAt:agora }] });
@@ -3153,40 +3453,57 @@ $('seed').onclick = async () => {
 };
 
 /* ---------- Começar do zero ----------
-   Os dados apagados ficam 30 dias guardados neste aparelho, para dar para voltar atrás. */
+   Tudo que é substituído de uma vez (zerar, exemplo, restaurar) fica 30 dias
+   guardado neste aparelho, numa lista: uma cópia nova não apaga a anterior. */
 const chaveAntes = u => 'rt:antes:' + u;
 function lerAntes(){
-  try{
-    const a = JSON.parse(localStorage.getItem(chaveAntes(currentUser())));
-    if(a && Date.now() - new Date(a.em) < 30 * 864e5) return a;
-  }catch{}
-  localStorage.removeItem(chaveAntes(currentUser()));
-  return null;
+  let L = [];
+  try{ L = JSON.parse(localStorage.getItem(chaveAntes(currentUser()))) || []; }catch{}
+  return (Array.isArray(L) ? L : [L]).filter(a => a && a.state && Date.now() - new Date(a.em) < 30 * 864e5);
 }
-const diasMarcados = () => Object.values(state.entries).filter(d => Object.keys(d).length).length;
+function gravarAntes(L){
+  if(L.length) localStorage.setItem(chaveAntes(currentUser()), JSON.stringify(L)); else localStorage.removeItem(chaveAntes(currentUser()));
+}
+/* Devolve false se não couber: aí quem chamou não pode apagar nada. */
+function guardarAntes(){
+  if(!resumoDados(state).length) return true;
+  try{ gravarAntes([{ em:new Date().toISOString(), state }, ...lerAntes()]); return true; }
+  catch{ showToast('Sem espaço para guardar os dados de agora. Baixe uma cópia e libere espaço', 6000); return false; }
+}
+function resumoDados(s){
+  const dias = Object.values(s.entries || {}).filter(d => Object.keys(d).some(k => /^[smv]-/.test(k))).length;
+  return [[(s.goals || []).length, 'meta', 'metas'], [(s.recurring || []).filter(r => !r.fim).length, 'rotina', 'rotinas'], [(s.events || []).length, 'evento', 'eventos'], [(s.specificDateTasks || []).length, 'atividade', 'atividades'], [dias, 'dia de histórico', 'dias de histórico']].filter(x => x[0]).map(x => plural(...x));
+}
+const emLista = L => L.join(', ').replace(/, ([^,]*)$/, ' e $1');
 function abrirZerar(){
-  const L = [[state.goals.length, 'meta', 'metas'], [state.recurring.length, 'rotina', 'rotinas'], [state.events.length, 'evento', 'eventos'], [state.specificDateTasks.length, 'atividade', 'atividades'], [diasMarcados(), 'dia de histórico', 'dias de histórico']].filter(x => x[0]);
+  const L = resumoDados(state);
   if(!L.length){ showToast('O app já está vazio'); return; }
-  abrirFolha('Começar do zero', `<p>Isto apaga desta conta <b>${L.map(x => plural(...x)).join(', ').replace(/, ([^,]*)$/, ' e $1')}</b>.</p>
+  abrirFolha('Começar do zero', `<p>Isto apaga desta conta <b>${emLista(L)}</b>.</p>
     <p class="nota">Sua conta, senha e tema continuam. Durante 30 dias dá para recuperar tudo em Ajustes, só neste aparelho.${hasSupabase() ? ' Como a sincronização está ligada, os dados também somem da nuvem e dos outros aparelhos.' : ''}</p>
     <button class="bt" data-a="baixarCopia">${ic('baixa')}Baixar cópia antes</button>
     <button class="bt perigo" data-a="zerarJa">${ic('lixo')}Apagar tudo e começar do zero</button>`);
 }
 async function zerarJa(){
   if(!await showConfirm('Apagar todas as metas, rotinas, eventos e o histórico desta conta?', { label:'Apagar tudo', danger:true })) return;
-  try{ localStorage.setItem(chaveAntes(currentUser()), JSON.stringify({ em:new Date().toISOString(), state })); }
-  catch{ showToast('Sem espaço para guardar os dados antigos. Baixe uma cópia e libere espaço', 5000); return; }
+  if(!guardarAntes()) return;
   fecharFolha();
   state = defaultState(); currentFilter = 'all';
   $('todayDate').value = hojeIso();
   save(); show('today');
   showToast('Tudo limpo. Bom recomeço');
 }
-async function voltarAntes(){
-  const a = lerAntes();
-  if(!a){ refreshSettings(); return; }
-  if(!await showConfirm('Trazer de volta os dados apagados? Eles <b>substituem</b> o que você criou depois.', { label:'Recuperar' })) return;
-  localStorage.removeItem(chaveAntes(currentUser()));
+function voltarAntes(){
+  const L = lerAntes();
+  if(!L.length){ refreshSettings(); return; }
+  abrirFolha('Recuperar dados', `<p class="nota">Escolha o que trazer de volta. O que está no app agora também fica guardado aqui.</p>
+    <div class="linhas">${L.map((a, i) => `<button data-a="recuperar" data-n="${i}"><div class="m"><b>${cap(diaRelativo(iso(new Date(a.em))))}, às ${new Date(a.em).toTimeString().slice(0, 5)}</b><small>${emLista(resumoDados(a.state))}</small></div>${seta}</button>`).join('')}</div>`);
+}
+async function recuperar(b){
+  const a = lerAntes()[Number(b.dataset.n)];
+  if(!a || !await showConfirm(`Trazer de volta <b>${emLista(resumoDados(a.state))}</b>? Isso toma o lugar do que está no app agora.`, { label:'Recuperar' })) return;
+  if(!guardarAntes()) return;
+  gravarAntes(lerAntes().filter(x => x.em !== a.em));
+  fecharFolha();
   state = a.state; loadStateForCurrent_postProcess();
   save(); show('today'); showToast('Dados recuperados');
 }
@@ -3205,8 +3522,8 @@ function refreshSettings(){
   $('setBackupStatus').textContent = dias == null ? 'Os dados só existem neste aparelho. Baixe uma cópia de vez em quando.'
     : dias === 0 ? 'Última cópia: hoje.' : `Última cópia: há ${plural(dias, 'dia', 'dias')}.${dias >= 7 ? ' Vale baixar outra.' : ''}`;
   const antes = lerAntes();
-  $('setAntes').hidden = !antes;
-  if(antes) $('setAntesTxt').textContent = `Apagado em ${dataCurta(iso(new Date(antes.em)))}. Disponível até ${dataCurta(maisDias(iso(new Date(antes.em)), 30))}`;
+  $('setAntes').hidden = !antes.length;
+  if(antes.length) $('setAntesTxt').textContent = `${plural(antes.length, 'cópia', 'cópias')}. A última fica até ${dataCurta(maisDias(iso(new Date(antes[0].em)), 30))}`;
   const pref = localStorage.getItem('rt:tema') || 'claro';
   document.querySelectorAll('[data-a=definirTema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === pref));
   $('setAbertura').checked = localStorage.getItem('rt:abertura') !== '0';
@@ -3276,10 +3593,11 @@ function maybeShowOnboarding(){
   const el = $('onboarding');
   let n = 0;
   const pinta = () => { crescer($('bvPlanta'), P[n][0]); $('bvT').textContent = P[n][1]; $('bvP').textContent = P[n][2]; $('bvAvanca').textContent = n === 2 ? 'Criar minha primeira rotina' : 'Continuar'; $('bvPula').textContent = n === 2 ? 'Explorar por conta própria' : 'Pular'; };
-  const fim = criar => { localStorage.setItem(KEY, '1'); el.style.display = 'none'; if(criar) abrirCriar('rec'); };
+  const fim = criar => { localStorage.setItem(KEY, '1'); el.style.display = 'none'; $('appScreen').inert = false; if(criar) abrirCriar('rec'); };
   $('bvAvanca').onclick = () => { if(n === 2) fim(true); else { n++; pinta(); } };
   $('bvPula').onclick = () => fim(false);
   el.style.display = 'block';
+  $('appScreen').inert = true; $('bvAvanca').focus();
   requestAnimationFrame(() => requestAnimationFrame(pinta));
 }
 
@@ -3426,6 +3744,7 @@ window.addEventListener('offline', () => setSyncStatus('offline'));
    PWA — Service Worker + Install Prompt
    ============================================================ */
 let deferredInstallPrompt = null;
+document.querySelector('#view-today .duas').append($('installBanner'));
 
 // ── Registro do Service Worker com detecção de atualização ──────────────
 // Quando uma nova versão do app é publicada (GitHub Pages), o SW detecta
